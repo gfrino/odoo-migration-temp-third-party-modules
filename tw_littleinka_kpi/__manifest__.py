@@ -13,6 +13,7 @@ e ritiro. Ogni riquadro si tocca per vedere i dettagli.
 
 Version History
 ---------------
+* 20.0.1.4.1: soglia predefinita di 500 tentativi non validi per sede in un'ora.
 * 20.0.1.4.0: buoni regalo convertiti in punti online tramite API idempotenti, storico,
   tentativi, impostazioni e storno amministrativo.
 * 20.0.1.0.0: prima versione (sedi con chiave, ricezione ordini, famiglie e categorie,
@@ -27,7 +28,7 @@ Version History
   periodo e sedi restano come l'utente li ha lasciati, anche uscendo dalla dashboard; filtro delle sedi
   in alto a destra, sulla riga del titolo.
 """,
-    "version": "20.0.1.4.0",
+    "version": "20.0.1.4.1",
     "category": "Sales/Point of Sale",
     "author": "ticinoWEB",
     "website": "https://www.ticinoweb.com",

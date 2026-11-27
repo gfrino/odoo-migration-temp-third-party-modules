@@ -20,7 +20,7 @@ class GiftcardSettings(models.Model):
     name = fields.Char(default='Buoni regalo online', required=True)
     whole_francs = fields.Boolean('Converti solo i franchi interi', default=True)
     customer_invalid_limit = fields.Integer('Tentativi non validi per account / ora', default=10, required=True)
-    sede_invalid_limit = fields.Integer('Tentativi non validi per sede / ora', default=50, required=True)
+    sede_invalid_limit = fields.Integer('Tentativi non validi per sede / ora', default=500, required=True)
 
     @api.constrains('customer_invalid_limit', 'sede_invalid_limit')
     def _check_limits(self):

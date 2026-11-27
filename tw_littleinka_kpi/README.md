@@ -115,7 +115,7 @@ In **Little Inka KPI → Configurazione → Buoni regalo**:
 - «Converti solo i franchi interi», attivo per default: CHF 32.50 → 3200 centesimi convertiti,
   50 centesimi rimasti in negozio. Se disattivato viene convertito tutto il saldo, al centesimo;
   il futuro client deve gestire questa opzione prima dell'accredito nel plugin dei punti interi.
-- Limiti di esiti `invalid` nell'ultima ora: 10 per account e 50 per sede. Sono letti a runtime;
+- Limiti di esiti `invalid` nell'ultima ora: 10 per account e 500 per sede. Sono letti a runtime;
   raggiunta la soglia, non viene cercato il codice. Il contatore account vale su tutte le sedi.
 
 «Buoni regalo online» mostra le conversioni, con ricerca per account, buono, sede, stato e periodo.
