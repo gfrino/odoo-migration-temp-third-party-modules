@@ -182,7 +182,7 @@ class TestLittleInkaKpi(HttpCase):
         self.assertEqual(response.json()["received"], 1)
 
     def test_pos_config_in_one_sede_only(self):
-        config = self.env["pos.config"].create({"name": "Cassa test"})
+        config = self.env["pos.config"].create({"name": "Cassa test", "payment_method_ids": [(6, 0, [])]})
         self.sede.pos_config_ids = config
         other = self.env["tw.littleinka.kpi.sede"].create({"name": "Altra sede"})
         with self.assertRaises(Exception):

@@ -18,6 +18,7 @@ rifiuta e la grafica di tutto il backend torna a quella vecchia.
 | Vendite | Sorgente | Come |
 |---|---|---|
 | Online (sito, app) | WooCommerce della sede, child theme Little Inka (`inc/odoo-kpi.php`) | POST `/tw_littleinka_kpi/v1/orders` con `Authorization: Bearer <chiave della sede>`, in coda (Action Scheduler) dopo ogni pagamento, cambio di stato e rimborso |
+| Buoni regalo | Carte regalo Odoo (`loyalty.card` / `loyalty.history`) | API `giftcards`: verifica, conversione definitiva, conferma e registro per account online |
 | Cassa | Punto vendita di Odoo | le casse (`pos.config`) collegate alla sede, ordini pagati o registrati |
 
 Gli ordini presi al telefono si battono in cassa: non esiste un canale «Telefono». Un ordine inserito a mano in WooCommerce conta come «Sito».
@@ -55,3 +56,80 @@ Gruppi: «Vede la dashboard» e «Amministratore» (sedi, chiavi, famiglie, cate
 
 `odoo -d test_<db> -i tw_littleinka_kpi --test-enable --test-tags /tw_littleinka_kpi --stop-after-init`
 (solo su un database di prova: chiave, ricezione ordini, rimborsi, famiglie, dashboard, casse in una sola sede).
+
+## Buoni regalo → punti online (20.0.1.4.0)
+
+Odoo trasferisce il valore del buono dal saldo in cassa all'account online identificato da
+`wp:<ID utente WordPress di rete>`. Non conserva nome, email o telefono e non accredita punti
+WordPress: quello è compito del sito. Non sono modificati WordPress, app o Cloud Functions.
+
+### Endpoint
+
+Solo POST JSON, con la stessa `Authorization: Bearer <chiave sede>` già usata per `/orders`.
+Percorso comune: `/tw_littleinka_kpi/v1/giftcards/`.
+La chiave resta sul server del sito, mai nel browser o nel QR. Il sito deve ricavare
+`customer_ref` dall’account autenticato, senza fidarsi di un ID scelto dal browser.
+Gli importi sono **centesimi interi**, le date di conversione sono UTC (`YYYY-MM-DD HH:MM:SS`).
+
+| Endpoint | Corpo | Esito principale |
+|---|---|---|
+| `check` | `{code, customer_ref}` | `convertible`, `initial_cents`, `balance_cents`, `convertible_cents`, `expiration_date` |
+| `redeem` | `{code, customer_ref, idempotency_key}` | `converted`, `redemption_id`, `amount_cents`, `initial_cents`, `balance_after_cents`, `converted_at`, `state` |
+| `confirm` | `{redemption_id, customer_ref}` | `credited`, stesso identificativo e importo; ripetibile |
+| `list` | `{customer_ref}` | `listed`, elenco `giftcards` con `masked_code`, valore emesso, importo convertito, saldo attuale `balance_cents`, data e stato |
+
+Risposte: HTTP 200 con `ok` e `status`; autenticazione errata/assente → 401 `unauthorized`;
+formato errato → 400 `bad_request`. Esiti di dominio: `invalid`, `linked_other`, `already_mine`,
+`exhausted`, `rate_limited`. Un errore imprevisto restituisce `unavailable` senza dettagli interni.
+`linked_other` non rivela l'account, l'importo o l'identificativo della conversione altrui.
+
+Il codice è confrontato esattamente, dopo la rimozione di spazi e trattini, mantenendo maiuscole e
+minuscole. Il formato verificato nel documento di un buono reale è Code128 con codice grezzo:
+non sono interpretati URL o prefissi QR non osservati. Le eventuali collisioni fra codici normalizzati
+sono rifiutate. Sono convertibili soltanto buoni regalo attivi, non scaduti, in CHF.
+
+### Flusso del sito e idempotenza
+
+1. Il sito usa `check` e mostra l'importo prima di chiedere la conferma al cliente.
+2. Con `redeem` Odoo inserisce un movimento `loyalty.history.used`, con riferimento alla conversione.
+   Il saldo Odoo viene calcolato dallo storico: non viene scritto direttamente `card.points`.
+3. Il sito accredita i punti **una sola volta per `redemption_id`**, conservando una propria prova
+   idempotente dell'accredito. Se cade la rete, ripete `redeem` e riconcilia l'identificativo già noto.
+4. Solo dopo l'accredito invia `confirm`, a sua volta idempotente.
+
+Un buono ha una sola conversione, protetta da vincolo UNIQUE e lock della carta. `already_mine`
+restituisce importo e data originali anche dopo successive scansioni, anche con una nuova chiave
+idempotente. Un altro account riceve soltanto `linked_other`. Le transazioni concorrenti vengono
+ritentate da Odoo con una nuova snapshot in caso di conflitto PostgreSQL Repeatable Read.
+
+**Storno:** una conversione `reversed` resta nel registro e non può essere convertita una seconda
+volta. Un successivo `redeem` dello stesso account restituisce `already_mine` con `state=reversed`;
+`confirm` restituisce `reversed` e `ok=false`. Il sito deve sempre controllare `state` e non accreditare
+una conversione annullata. `balance_after_cents` è la fotografia della prima conversione;
+`balance_cents` in `list` è invece il saldo corrente disponibile in cassa.
+
+### Impostazioni, registro e storno
+
+In **Little Inka KPI → Configurazione → Buoni regalo**:
+
+- «Converti solo i franchi interi», attivo per default: CHF 32.50 → 3200 centesimi convertiti,
+  50 centesimi rimasti in negozio. Se disattivato viene convertito tutto il saldo, al centesimo;
+  il futuro client deve gestire questa opzione prima dell'accredito nel plugin dei punti interi.
+- Limiti di esiti `invalid` nell'ultima ora: 10 per account e 50 per sede. Sono letti a runtime;
+  raggiunta la soglia, non viene cercato il codice. Il contatore account vale su tutte le sedi.
+
+«Buoni regalo online» mostra le conversioni, con ricerca per account, buono, sede, stato e periodo.
+«Tentativi buoni regalo» mostra i fallimenti agli amministratori: il codice è mascherato, salvo
+le ultime quattro cifre. Nella scheda del buono compare data/account della conversione.
+
+Solo l'**Amministratore del modulo** può usare «Annulla conversione», indicando un motivo.
+Lo storno inserisce un movimento `issued` collegato al movimento `used`, riporta il saldo in cassa
+e scrive il motivo nel chatter. **I punti WordPress vanno rimossi manualmente in Punti Acquisto**:
+la procedura lo avvisa esplicitamente. Nessun accesso API permette storni o modifiche manuali ai saldi.
+
+### Test
+
+`tests/test_giftcard.py`: prima conversione, 100 ripetizioni, altro account, scadenza/disattivazione,
+inesistente/esaurito, spesa parziale in cassa, centesimi, impostazioni a runtime, autenticazione e
+formato HTTP, limiti, conferma ripetuta, storno e permessi, concorrenza con connessioni reali e due sedi.
+Il comando nella sezione Test va eseguito soltanto su un database di prova isolato.

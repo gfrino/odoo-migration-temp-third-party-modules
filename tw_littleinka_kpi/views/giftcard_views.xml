@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="giftcard_settings" model="tw.littleinka.kpi.giftcard.settings"><field name="name">Buoni regalo online</field></record>
+  </data>
+  <record id="giftcard_search" model="ir.ui.view">
+    <field name="name">tw.kpi.giftcard.search</field><field name="model">tw.littleinka.kpi.giftcard.redemption</field>
+    <field name="arch" type="xml"><search><field name="card_id"/><field name="customer_ref"/><field name="sede_id"/><field name="state"/><filter name="period" string="Periodo" date="create_date"/><group><filter name="sede" string="Sede" context="{'group_by': 'sede_id'}"/><filter name="state" string="Stato" context="{'group_by': 'state'}"/></group></search></field>
+  </record>
+  <record id="giftcard_list" model="ir.ui.view">
+    <field name="name">tw.kpi.giftcard.list</field><field name="model">tw.littleinka.kpi.giftcard.redemption</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="card_id"/><field name="customer_ref"/><field name="sede_id"/><field name="currency_id" column_invisible="True"/><field name="initial_amount"/><field name="amount" sum="Totale convertito"/><field name="balance_after"/><field name="create_date"/><field name="state" widget="badge"/></list></field>
+  </record>
+  <record id="giftcard_form" model="ir.ui.view">
+    <field name="name">tw.kpi.giftcard.form</field><field name="model">tw.littleinka.kpi.giftcard.redemption</field>
+    <field name="arch" type="xml"><form create="0" edit="0" delete="0"><header><button name="action_reverse" type="object" string="Annulla conversione" groups="tw_littleinka_kpi.group_kpi_manager" invisible="state == 'reversed'"/><field name="state" widget="statusbar"/></header><sheet><group><group><field name="card_id"/><field name="customer_ref"/><field name="sede_id"/><field name="create_date"/><field name="idempotency_key"/></group><group><field name="currency_id" invisible="1"/><field name="initial_amount"/><field name="amount"/><field name="balance_before"/><field name="balance_after"/><field name="history_id"/></group></group></sheet><chatter/></form></field>
+  </record>
+  <record id="giftcard_action" model="ir.actions.act_window"><field name="name">Buoni regalo online</field><field name="res_model">tw.littleinka.kpi.giftcard.redemption</field><field name="view_mode">list,form</field></record>
+  <record id="giftcard_attempt_list" model="ir.ui.view"><field name="name">tw.kpi.giftcard.attempt.list</field><field name="model">tw.littleinka.kpi.giftcard.attempt</field><field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="create_date"/><field name="customer_ref"/><field name="sede_id"/><field name="masked_code"/><field name="status"/></list></field></record>
+  <record id="giftcard_attempt_action" model="ir.actions.act_window"><field name="name">Tentativi falliti</field><field name="res_model">tw.littleinka.kpi.giftcard.attempt</field><field name="view_mode">list</field><field name="domain">[('status', 'in', ['invalid', 'linked_other', 'exhausted'])]</field></record>
+  <record id="giftcard_settings_form" model="ir.ui.view"><field name="name">tw.kpi.giftcard.settings.form</field><field name="model">tw.littleinka.kpi.giftcard.settings</field><field name="arch" type="xml"><form create="0" delete="0"><sheet><group string="Conversione dei buoni regalo"><field name="whole_francs"/><field name="customer_invalid_limit"/><field name="sede_invalid_limit"/></group></sheet></form></field></record>
+  <record id="giftcard_settings_action" model="ir.actions.act_window"><field name="name">Impostazioni buoni regalo</field><field name="res_model">tw.littleinka.kpi.giftcard.settings</field><field name="view_mode">form</field><field name="res_id" ref="giftcard_settings"/></record>
+  <record id="giftcard_reverse_form" model="ir.ui.view"><field name="name">tw.kpi.giftcard.reverse.form</field><field name="model">tw.littleinka.kpi.giftcard.reverse</field><field name="arch" type="xml"><form><div class="alert alert-warning" role="alert">Lo storno ripristina il saldo del buono in cassa. I punti online non vengono rimossi: toglierli manualmente in Punti Acquisto.</div><group><field name="redemption_id"/><field name="reason" placeholder="Indica perché annulli la conversione"/></group><footer><button name="action_confirm" type="object" string="Annulla conversione" class="btn-primary"/><button special="cancel" string="Chiudi"/></footer></form></field></record>
+  <record id="giftcard_card_form" model="ir.ui.view"><field name="name">tw.kpi.giftcard.card.form</field><field name="model">loyalty.card</field><field name="inherit_id" ref="loyalty.loyalty_card_view_form"/><field name="arch" type="xml"><xpath expr="//notebook" position="before"><group string="Convertito online il / da account" groups="tw_littleinka_kpi.group_kpi_user" invisible="not tw_kpi_redemption_ids"><field name="tw_kpi_redemption_ids" nolabel="1"><list create="0" edit="0" delete="0"><field name="create_date"/><field name="customer_ref"/><field name="state"/></list></field></group></xpath></field></record>
+  <menuitem id="menu_giftcards" name="Buoni regalo online" parent="menu_kpi_root" sequence="20" action="giftcard_action"/>
+  <menuitem id="menu_giftcard_attempts" name="Tentativi buoni regalo" parent="menu_kpi_root" sequence="21" action="giftcard_attempt_action" groups="tw_littleinka_kpi.group_kpi_manager"/>
+  <menuitem id="menu_giftcard_settings" name="Buoni regalo" parent="menu_kpi_config" sequence="5" action="giftcard_settings_action" groups="tw_littleinka_kpi.group_kpi_manager"/>
+</odoo>

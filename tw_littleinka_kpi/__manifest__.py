@@ -13,6 +13,8 @@ e ritiro. Ogni riquadro si tocca per vedere i dettagli.
 
 Version History
 ---------------
+* 20.0.1.4.0: buoni regalo convertiti in punti online tramite API idempotenti, storico,
+  tentativi, impostazioni e storno amministrativo.
 * 20.0.1.0.0: prima versione (sedi con chiave, ricezione ordini, famiglie e categorie,
   analisi vendite e prodotti, dashboard per telefono e computer).
 * 20.0.1.0.1: tolto il canale «Telefono»: gli ordini al telefono si battono in cassa.
@@ -25,12 +27,12 @@ Version History
   periodo e sedi restano come l'utente li ha lasciati, anche uscendo dalla dashboard; filtro delle sedi
   in alto a destra, sulla riga del titolo.
 """,
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Sales/Point of Sale",
     "author": "ticinoWEB",
     "website": "https://www.ticinoweb.com",
     "license": "LGPL-3",
-    "depends": ["point_of_sale"],
+    "depends": ["point_of_sale", "pos_loyalty"],
     "data": [
         "security/security.xml",
         "security/ir.access.csv",
@@ -40,6 +42,7 @@ Version History
         "views/kpi_order_views.xml",
         "views/kpi_report_views.xml",
         "views/menus.xml",
+        "views/giftcard_views.xml",
     ],
     "assets": {
         "web.assets_backend": [

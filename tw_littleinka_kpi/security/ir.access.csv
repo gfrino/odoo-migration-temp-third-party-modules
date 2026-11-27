@@ -19,3 +19,10 @@ rule_kpi_order_company,KPI order company,tw.littleinka.kpi.order,,crud,"[('compa
 rule_kpi_order_line_company,KPI order line company,tw.littleinka.kpi.order.line,,crud,"[('company_id', 'in', company_ids)]"
 rule_kpi_report_company,KPI report company,tw.littleinka.kpi.report,,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 rule_kpi_report_line_company,KPI report line company,tw.littleinka.kpi.report.line,,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+
+access_kpi_giftcard_user,Gift conversions read,tw.littleinka.kpi.giftcard.redemption,group_kpi_user,r,
+access_kpi_giftcard_attempt,Gift attempts read,tw.littleinka.kpi.giftcard.attempt,group_kpi_manager,r,
+access_kpi_giftcard_settings,Gift settings,tw.littleinka.kpi.giftcard.settings,group_kpi_manager,ru,
+access_kpi_giftcard_reverse,Gift reversal wizard,tw.littleinka.kpi.giftcard.reverse,group_kpi_manager,crud,
+access_kpi_giftcard_company,Gift conversions company,tw.littleinka.kpi.giftcard.redemption,,r,"[('company_id','in',company_ids)]"
+access_kpi_giftcard_attempt_company,Gift attempts company,tw.littleinka.kpi.giftcard.attempt,,r,"[('company_id','in',company_ids)]"
