@@ -1,0 +1,34 @@
+// Bar Sport Biasca: the buttons above the numpad (Customer, Note, preset,
+// Course, save, more) stay on one row and every label stays readable.
+// The font size follows the width of the row (container query units), so the
+// row fits on any screen without scrolling or cutting a button.
+
+.product-screen .leftpane .pads > .control-buttons {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    gap: 0.3rem !important;
+
+    > .btn {
+        flex: 1 0 auto;
+        min-width: 0;
+        min-height: 3rem;
+        padding: 0.45em 0.6em;
+        font-size: clamp(11px, 2.7cqi, 17px);
+        line-height: 1.3 !important;
+        white-space: nowrap;
+    }
+
+    // Icon-only buttons keep their own width.
+    > .btn.more-btn,
+    > .btn:has(> .fa-upload) {
+        flex: 0 0 auto;
+        margin-left: 0 !important;
+    }
+
+    // Only the customer button may shrink (long customer names get "…").
+    > .btn.set-partner {
+        flex: 1 1 auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
