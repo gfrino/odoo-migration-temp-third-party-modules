@@ -46,8 +46,8 @@
             <attribute name="t-out"/>
         </xpath>
         <xpath expr="//button[hasclass('fast-pay-button')]" position="inside">
-            <t t-if="paymentMethod.type === 'cash'">Cash</t>
-            <t t-elif="paymentMethod.type === 'bank'">Card</t>
+            <t t-if="paymentMethod.type === 'cash'"><i class="fa fa-money" aria-hidden="true"/><span>Cash</span></t>
+            <t t-elif="paymentMethod.type === 'bank'"><i class="fa fa-credit-card" aria-hidden="true"/><span>Card</span></t>
             <t t-else="" t-esc="paymentMethod.name"/>
         </xpath>
     </t>

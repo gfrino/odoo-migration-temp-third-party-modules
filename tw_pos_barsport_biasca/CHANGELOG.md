@@ -1,0 +1,13 @@
+# Changelog — tw_pos_barsport_biasca
+
+## 19.0.2.1.0 (2026-12-16)
+- Look moderno: tasti chiari con bordo colore categoria, schede a pill su una riga,
+  BEVANDE/CUCINA segmentato, tastierino piatto chiaro, niente viola,
+  CONTANTI verde e CARTA blu con icona, Sconto 10% secondario.
+
+## 19.0.2.0.0 (2026-12-16)
+- Cassa in stile Vectron: tasti a colori per categoria con prezzo, BEVANDE/CUCINA,
+  tastierino, CONTANTI/CARTA (pagamento rapido), Sconto 10% (pos_discount).
+
+## 19.0.1.0.0
+- Riga di pulsanti sopra il tastierino su una sola riga.
