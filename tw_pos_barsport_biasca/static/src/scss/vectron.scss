@@ -1,0 +1,222 @@
+// L'Aperitivo Biasca: till look of the old Vectron register.
+// Colors follow the "color" index of each POS category (set in the backend):
+//  0 grigio  1 bordeaux  2 giallo  3 turchese  4 blu notte  5 viola
+//  6 rosa    7 nero      8 verde   9 arancio  10 rosso     11 azzurro
+// Second value = readable text color on that background.
+$tw-palette: (
+    0: (#4b5563, #ffffff),
+    1: (#7f1d2d, #ffffff),
+    2: (#f5c400, #1f1f1f),
+    3: (#0f9d96, #ffffff),
+    4: (#1e2a78, #ffffff),
+    5: (#6b21a8, #ffffff),
+    6: (#d6337f, #ffffff),
+    7: (#1f1f1f, #ffffff),
+    8: (#15803d, #ffffff),
+    9: (#e8620c, #ffffff),
+    10: (#c62828, #ffffff),
+    11: (#0277bd, #ffffff),
+);
+
+.pos {
+    @each $index, $pair in $tw-palette {
+        .tw-cat-c#{$index} {
+            --tw-bg: #{nth($pair, 1)};
+            --tw-fg: #{nth($pair, 2)};
+        }
+    }
+}
+
+// ---------- Top bar: group switch + category tabs ----------
+.pos .product-screen .tw-catbar {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.6rem !important;
+    padding: 0.5rem !important;
+    background: #1b1b24;
+    flex-shrink: 0;
+    max-height: none;
+
+    .tw-groups {
+        flex-direction: column;
+        flex: 0 0 auto;
+    }
+
+    .tw-tabs {
+        flex: 1 1 auto;
+        align-content: flex-start;
+    }
+
+    .tw-group,
+    .tw-tab {
+        background: var(--tw-bg) !important;
+        color: var(--tw-fg) !important;
+        border: 3px solid transparent !important;
+        border-radius: 0.5rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.15;
+        white-space: nowrap;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .tw-group {
+        min-width: 8.5rem;
+        min-height: 2.9rem;
+        font-size: 1.05rem;
+        opacity: 0.55;
+
+        &.tw-open {
+            opacity: 1;
+            border-color: #ffffff !important;
+        }
+    }
+
+    .tw-tab {
+        min-height: 2.9rem;
+        padding: 0.35rem 0.9rem;
+        font-size: 0.95rem;
+
+        &.tw-open {
+            border-color: #ffffff !important;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+    }
+}
+
+// ---------- Product keys ----------
+.pos .product-screen .rightpane {
+    .product-list {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+
+        @include media-breakpoint-down(xl) {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+
+        @include media-breakpoint-down(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+    }
+
+    .product.tw-card {
+        background: var(--tw-bg) !important;
+        color: var(--tw-fg) !important;
+        border: 0 !important;
+        border-radius: 0.6rem !important;
+        min-height: 5.6rem !important;
+        box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+
+        &:active {
+            filter: brightness(0.85);
+        }
+
+        .product-content {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.4rem 0.35rem !important;
+            margin: 0 !important;
+            width: 100%;
+        }
+
+        .product-name {
+            color: var(--tw-fg) !important;
+            font-weight: 800;
+            font-size: 1rem;
+            line-height: 1.15 !important;
+            text-transform: uppercase;
+            text-align: center;
+            overflow-wrap: anywhere;
+            -webkit-line-clamp: 3;
+            aspect-ratio: auto !important;
+        }
+
+        .tw-price {
+            font-size: 1.05rem;
+            font-weight: 700;
+            opacity: 0.95;
+        }
+
+        .product-cart-qty {
+            background: rgba(0, 0, 0, 0.55) !important;
+            color: #ffffff !important;
+        }
+    }
+}
+
+// ---------- Numpad: round violet keys on dark ----------
+.pos .product-screen .leftpane .numpad {
+    background: #1b1b24;
+    gap: 0.4rem;
+    padding: 0.45rem;
+    border-radius: 0.6rem;
+
+    .numpad-button {
+        --bg: #5b2a86;
+        background: #5b2a86 !important;
+        color: #ffffff !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        font-weight: 700;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+
+        &::after {
+            display: none;
+        }
+
+        &.active,
+        &:active {
+            background: #8b46c9 !important;
+        }
+    }
+}
+
+// ---------- Big colored payment keys ----------
+.pos .product-screen .actionpad {
+    .btn.tw-pay {
+        min-height: 4rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        border: 0;
+        box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    // CONTANTI first, like on the old register.
+    .btn.tw-pay-cash {
+        order: -1;
+        background: #c62828 !important;
+        color: #ffffff !important;
+    }
+
+    .btn.tw-pay-bank {
+        background: #f5c400 !important;
+        color: #1f1f1f !important;
+    }
+
+    .btn.tw-pay-pay_later {
+        background: #4b5563 !important;
+        color: #ffffff !important;
+    }
+}
+
+// ---------- Discount key ----------
+.pos .product-screen .control-buttons .btn.tw-discount {
+    background: #166534;
+    color: #ffffff;
+    font-weight: 800;
+    border: 0;
+
+    &:disabled {
+        opacity: 0.45;
+    }
+}

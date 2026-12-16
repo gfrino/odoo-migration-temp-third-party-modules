@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Top bar: BEVANDE / CUCINA switch + colored tabs of the open group -->
+    <t t-name="tw_pos_barsport_biasca.CategorySelector" t-inherit="point_of_sale.CategorySelector" t-inherit-mode="extension">
+        <xpath expr="//div" position="attributes">
+            <attribute name="class" add="tw-catbar" separator=" "/>
+        </xpath>
+        <xpath expr="//t[@t-foreach]" position="replace">
+            <div class="tw-groups d-flex gap-2">
+                <t t-foreach="twRoots()" t-as="root" t-key="root.id">
+                    <button t-attf-class="tw-group btn tw-cat-c{{root.color or 0}}"
+                        t-att-class="{'tw-open': twActiveRoot()?.id === root.id}"
+                        t-on-click="() => this.pos.setSelectedCategory(root.id)">
+                        <t t-esc="root.name"/>
+                    </button>
+                </t>
+            </div>
+            <div class="tw-tabs d-flex flex-wrap gap-2">
+                <t t-foreach="twTabs()" t-as="tab" t-key="tab.id">
+                    <button t-attf-class="tw-tab btn tw-cat-c{{tab.color or 0}}"
+                        t-att-class="{'tw-open': twIsOpen(tab)}"
+                        t-on-click="() => this.pos.setSelectedCategory(tab.id)">
+                        <t t-esc="tab.name"/>
+                    </button>
+                </t>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Product key: full category color, big name, price below -->
+    <t t-name="tw_pos_barsport_biasca.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//article" position="attributes">
+            <attribute name="t-att-data-tw-color">twColor</attribute>
+            <attribute name="t-attf-class" add="tw-card tw-cat-c{{twColor}}" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('product-name')]" position="after">
+            <div t-if="twPrice" class="tw-price" t-esc="twPrice"/>
+        </xpath>
+    </t>
+
+    <!-- Fast payment keys: Contanti red, Carta yellow -->
+    <t t-name="tw_pos_barsport_biasca.ActionpadWidget" t-inherit="point_of_sale.ActionpadWidget" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('fast-pay-button')]" position="attributes">
+            <attribute name="t-attf-class">tw-pay tw-pay-{{paymentMethod.type}}</attribute>
+            <attribute name="t-out"/>
+        </xpath>
+        <xpath expr="//button[hasclass('fast-pay-button')]" position="inside">
+            <t t-if="paymentMethod.type === 'cash'">Cash</t>
+            <t t-elif="paymentMethod.type === 'bank'">Card</t>
+            <t t-else="" t-esc="paymentMethod.name"/>
+        </xpath>
+    </t>
+
+    <!-- Direct "Discount 10%" key in the row above the numpad -->
+    <t t-name="tw_pos_barsport_biasca.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('more-btn')]" position="before">
+            <button t-if="!props.showRemainingButtons and !ui.isSmall and pos.config.module_pos_discount and pos.config.discount_product_id and pos.cashier._role !== 'minimal'"
+                class="btn btn-lg flex-shrink-0 tw-discount"
+                t-att-disabled="!currentOrder or currentOrder.isEmpty()"
+                t-on-click="() => this.pos.applyDiscount(pos.config.discount_pc)">
+                Discount <t t-esc="pos.config.discount_pc"/>%
+            </button>
+        </xpath>
+    </t>
+
+</templates>

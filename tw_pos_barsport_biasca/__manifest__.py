@@ -1,21 +1,32 @@
 {
     "name": "Bar Sport Biasca - Cassa",
-    "version": "19.0.1.0.0",
+    "version": "19.0.2.0.0",
     "category": "Sales/Point of Sale",
-    "summary": "Pulsanti sopra il tastierino della cassa su una riga, tutti leggibili",
+    "summary": "Cassa di L'Aperitivo Biasca in stile Vectron: tasti colorati per categoria, Bevande/Cucina, Contanti/Carta, Sconto 10%",
     "description": """
-Personalizzazione della cassa per Bar Sport Biasca (L'Aperitivo).
+Personalizzazione della cassa per L'Aperitivo Biasca (ex Bar Sport Biasca).
 
-La riga di pulsanti sopra il tastierino (Cliente, Nota, tipo di consumazione,
-Portata, salva, altre azioni) resta su una sola riga: il testo si rimpicciolisce
-in base alla larghezza del pannello, così nessun pulsante viene tagliato.
+- La riga di pulsanti sopra il tastierino resta su una sola riga, sempre leggibile.
+- Aspetto come la vecchia cassa Vectron: tasti prodotto grandi a colori pieni
+  (colore della categoria), nome in maiuscolo e prezzo sotto.
+- Barra in alto: interruttore BEVANDE / CUCINA (le categorie madri) e schede
+  colorate delle sotto-categorie; si apre sempre una scheda alla volta.
+- Tastierino con tasti tondi viola su fondo scuro.
+- Tasti di pagamento rapido grandi: Contanti (rosso) e Carta (giallo),
+  con la validazione standard di Odoo (impostazione «Pagamento rapido»).
+- Tasto «Sconto 10%» diretto nella riga dei pulsanti (modulo pos_discount).
+
+Solo grafica della cassa: nessun cambio a modelli o contabilità.
 """,
     "author": "ticinoWEB",
     "website": "https://www.ticinoweb.com",
-    "depends": ["point_of_sale", "pos_restaurant"],
+    "depends": ["point_of_sale", "pos_restaurant", "pos_discount"],
     "assets": {
         "point_of_sale._assets_pos": [
             "tw_pos_barsport_biasca/static/src/scss/control_buttons.scss",
+            "tw_pos_barsport_biasca/static/src/scss/vectron.scss",
+            "tw_pos_barsport_biasca/static/src/js/vectron.js",
+            "tw_pos_barsport_biasca/static/src/xml/vectron.xml",
         ],
     },
     "installable": True,
