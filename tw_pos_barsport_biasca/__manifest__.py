@@ -1,6 +1,6 @@
 {
     "name": "Bar Sport Biasca - Cassa",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.1.1",
     "category": "Sales/Point of Sale",
     "summary": "Cassa di L'Aperitivo Biasca in stile Vectron: tasti colorati per categoria, Bevande/Cucina, Contanti/Carta, Sconto 10%",
     "description": """

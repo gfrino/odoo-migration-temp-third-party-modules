@@ -32,10 +32,14 @@
     <t t-name="tw_pos_barsport_biasca.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
         <xpath expr="//article" position="attributes">
             <attribute name="t-att-data-tw-color">twColor</attribute>
-            <attribute name="t-attf-class" add="tw-card tw-cat-c{{twColor}}" separator=" "/>
+            <attribute name="t-attf-class" add="tw-card tw-cat-c{{twColor}} {{twOpenPrice ? 'tw-open-price' : ''}}" separator=" "/>
         </xpath>
         <xpath expr="//div[hasclass('product-name')]" position="after">
             <div t-if="twPrice" class="tw-price" t-esc="twPrice"/>
+            <div t-if="twOpenPrice" class="tw-op">
+                <span class="tw-op-title"><i class="fa fa-pencil me-1" aria-hidden="true"/>Open price</span>
+                <span class="tw-op-categ" t-esc="twOpenPrice"/>
+            </div>
         </xpath>
     </t>
 

@@ -30,3 +30,9 @@ msgstr "Contanti"
 #: code:addons/tw_pos_barsport_biasca/static/src/xml/vectron.xml:0
 msgid "Discount"
 msgstr "Sconto"
+
+#. module: tw_pos_barsport_biasca
+#. odoo-javascript
+#: code:addons/tw_pos_barsport_biasca/static/src/xml/vectron.xml:0
+msgid "Open price"
+msgstr "Prezzo libero"

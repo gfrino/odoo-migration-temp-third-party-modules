@@ -231,6 +231,43 @@ $tw-shadow-press: 0 0 0 rgba(15, 23, 42, 0), inset 0 1px 2px rgba(15, 23, 42, 0.
             font-variant-numeric: tabular-nums;
         }
 
+        // «Prezzo libero <Categoria>»: stronger tint, dashed border, pencil.
+        &.tw-open-price {
+            background: color-mix(in srgb, var(--tw-bg) 20%, #ffffff) !important;
+            border: 2px dashed var(--tw-bg) !important;
+            border-left: 6px solid var(--tw-bg) !important;
+
+            &:hover {
+                background: color-mix(in srgb, var(--tw-bg) 26%, #ffffff) !important;
+            }
+
+            .product-name {
+                display: none !important;
+            }
+
+            .tw-op {
+                display: flex;
+                flex-direction: column;
+                gap: 0.15rem;
+                min-width: 0;
+            }
+
+            .tw-op-title {
+                font-weight: 700;
+                font-size: 1rem;
+                color: color-mix(in srgb, var(--tw-bg) 75%, #111827);
+            }
+
+            .tw-op-categ {
+                font-size: 0.82rem;
+                font-weight: 500;
+                color: $tw-ink-soft;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
         .product-cart-qty {
             background: var(--tw-bg) !important;
             color: var(--tw-fg) !important;
@@ -382,5 +419,19 @@ $tw-shadow-press: 0 0 0 rgba(15, 23, 42, 0), inset 0 1px 2px rgba(15, 23, 42, 0.
 
     &:disabled {
         opacity: 0.45;
+    }
+}
+
+// ---------- Cash drawer key in the top bar: icon only ----------
+// The button comes from tw_possible_print_driver; only its label is hidden here
+// (the button keeps its click and its title as accessible name).
+.pos .pos-topheader .tw_cash_drawer,
+.pos .tw_cash_drawer {
+    .tw_agent_label {
+        display: none !important;
+    }
+
+    .fa {
+        font-size: 1.25rem;
     }
 }

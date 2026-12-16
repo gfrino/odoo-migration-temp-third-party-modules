@@ -77,7 +77,17 @@ patch(CategorySelector.prototype, {
     },
 });
 
+const OPEN_PRICE_PREFIX = "prezzo libero";
+
 patch(ProductCard.prototype, {
+    /** Category label of a «Prezzo libero <Categoria>» key, or "" for other products. */
+    get twOpenPrice() {
+        const name = (this.props.product?.name || this.props.name || "").trim();
+        if (!name.toLowerCase().startsWith(OPEN_PRICE_PREFIX)) {
+            return "";
+        }
+        return name.slice(OPEN_PRICE_PREFIX.length).trim() || " ";
+    },
     get twColor() {
         const product = this.props.product;
         const category = product?.pos_categ_ids?.[0];
@@ -85,7 +95,7 @@ patch(ProductCard.prototype, {
     },
     get twPrice() {
         const product = this.props.product;
-        if (this.props.isComboPopup || !product || !(product.list_price > 0)) {
+        if (this.props.isComboPopup || !product || this.twOpenPrice || !(product.list_price > 0)) {
             return "";
         }
         try {

@@ -1,5 +1,10 @@
 # Changelog — tw_pos_barsport_biasca
 
+## 19.0.2.1.1 (2026-12-16)
+- Tasti «Prezzo libero <Categoria>» riconoscibili: tinta più marcata, bordo tratteggiato,
+  matita e scritta «Prezzo libero» con la categoria sotto (riconosciuti dal nome).
+- Tasto «Cassetto contanti» in alto: solo icona (testo nascosto, title invariato).
+
 ## 19.0.2.1.0 (2026-12-16)
 - Look moderno: tasti chiari con bordo colore categoria, schede a pill su una riga,
   BEVANDE/CUCINA segmentato, tastierino piatto chiaro, niente viola,
