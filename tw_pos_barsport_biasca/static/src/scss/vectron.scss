@@ -359,3 +359,23 @@ $tw-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helveti
         font-size: 1.25rem;
     }
 }
+
+// ---------- Orders screen: "Storna tutto" key, bright red, square ----------
+.pos .ticket-screen .btn.tw-refund-all {
+    background: #dc2626 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &:hover,
+    &:active {
+        background: #b91c1c !important;
+    }
+
+    &:disabled {
+        opacity: .45;
+    }
+}

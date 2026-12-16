@@ -68,4 +68,15 @@
         </xpath>
     </t>
 
+    <!-- Orders screen: "Refund all" key next to Details / Print -->
+    <t t-name="tw_pos_barsport_biasca.TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('control-buttons')]" position="inside">
+            <button class="control-button btn btn-lg lh-lg flex-grow-1 flex-shrink-1 tw-refund-all"
+                t-att-disabled="!twCanRefundAll()"
+                t-on-click="() => this.twRefundAll()">
+                <i class="fa fa-undo me-1" aria-hidden="true"/>Refund all
+            </button>
+        </xpath>
+    </t>
+
 </templates>

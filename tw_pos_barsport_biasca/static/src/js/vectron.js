@@ -1,5 +1,8 @@
 /** L'Aperitivo Biasca: Vectron-style till (category groups, colored keys). */
 import { patch } from "@web/core/utils/patch";
+import { _t } from "@web/core/l10n/translation";
+import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { TicketScreen } from "@point_of_sale/app/screens/ticket_screen/ticket_screen";
 import { onMounted } from "@odoo/owl";
 import { PosStore } from "@point_of_sale/app/services/pos_store";
 import { CategorySelector } from "@point_of_sale/app/components/category_selector/category_selector";
@@ -103,5 +106,45 @@ patch(ProductCard.prototype, {
         } catch {
             return "";
         }
+    },
+});
+
+// ---------- Orders screen: "Refund all" fills every refundable line at full quantity ----------
+patch(TicketScreen.prototype, {
+    twRefundableLines(order) {
+        return (order?.lines || []).filter((line) => {
+            if (line.combo_parent_id) {
+                return false; // combo children follow their parent
+            }
+            const detail = line.order_id?.uiState?.lineToRefund?.[line.uuid];
+            return !detail?.destinationOrder && line.qty - line.refundedQty > 0;
+        });
+    },
+    twCanRefundAll() {
+        const order = this.getSelectedOrder();
+        return Boolean(order?.finalized && this.twRefundableLines(order).length);
+    },
+    twRefundAll() {
+        const order = this.getSelectedOrder();
+        if (!order?.finalized) {
+            return;
+        }
+        // Same rule as tw_pos_refund_access (when installed): refunds are reserved.
+        if ("twPosCanRefund" in this.pos && !this.pos.twPosCanRefund) {
+            this.dialog.add(AlertDialog, {
+                title: _t("Storno riservato"),
+                body: _t("Chiedi a un operatore autorizzato o a un amministratore del POS."),
+            });
+            return;
+        }
+        for (const line of this.twRefundableLines(order)) {
+            const refundable = line.qty - line.refundedQty;
+            const detail = this.getToRefundDetail(line);
+            detail.qty = refundable;
+            for (const comboLine of line.combo_line_ids || []) {
+                this.getToRefundDetail(comboLine).qty = (comboLine.qty / line.qty) * refundable;
+            }
+        }
+        this.numberBuffer.reset();
     },
 });

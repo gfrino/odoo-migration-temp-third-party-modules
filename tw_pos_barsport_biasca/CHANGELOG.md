@@ -1,5 +1,10 @@
 # Changelog — tw_pos_barsport_biasca
 
+## 19.0.2.3.0 (2026-12-16)
+- Schermata Ordini, ticket pagato: tasto rosso «Storna tutto» che imposta da rimborsare tutte
+  le righe con la quantità piena ancora rimborsabile; poi si preme il normale Rimborso.
+  Se è installato tw_pos_refund_access rispetta lo stesso permesso («Storno riservato»).
+
 ## 19.0.2.2.0 (2026-12-16)
 - Su richiesta del cliente: tutte le schede categoria sempre visibili (vanno a capo, niente
   scorrimento), BEVANDE/CUCINA come due blocchi separati, colori pieni e accesi, niente

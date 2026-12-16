@@ -1,6 +1,6 @@
 {
     "name": "Bar Sport Biasca - Cassa",
-    "version": "19.0.2.2.0",
+    "version": "19.0.2.3.0",
     "category": "Sales/Point of Sale",
     "summary": "Cassa di L'Aperitivo Biasca in stile Vectron: tasti colorati per categoria, Bevande/Cucina, Contanti/Carta, Sconto 10%",
     "description": """
@@ -15,6 +15,8 @@ Personalizzazione della cassa per L'Aperitivo Biasca (ex Bar Sport Biasca).
 - Tasti di pagamento rapido grandi: Contanti (rosso) e Carta (giallo),
   con la validazione standard di Odoo (impostazione «Pagamento rapido»).
 - Tasto «Sconto 10%» diretto nella riga dei pulsanti (modulo pos_discount).
+- Schermata Ordini: tasto «Storna tutto» che segna da rimborsare tutte le righe
+  del ticket pagato (stesso permesso dello storno riservato).
 
 Solo grafica della cassa: nessun cambio a modelli o contabilità.
 """,
