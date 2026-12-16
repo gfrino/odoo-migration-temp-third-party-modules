@@ -1,5 +1,10 @@
 # Changelog — tw_pos_barsport_biasca
 
+## 19.0.2.2.0 (2026-12-16)
+- Su richiesta del cliente: tutte le schede categoria sempre visibili (vanno a capo, niente
+  scorrimento), BEVANDE/CUCINA come due blocchi separati, colori pieni e accesi, niente
+  bordi laterali né angoli arrotondati; prezzo libero bianco con cornice tratteggiata.
+
 ## 19.0.2.1.1 (2026-12-16)
 - Tasti «Prezzo libero <Categoria>» riconoscibili: tinta più marcata, bordo tratteggiato,
   matita e scritta «Prezzo libero» con la categoria sotto (riconosciuti dal nome).
