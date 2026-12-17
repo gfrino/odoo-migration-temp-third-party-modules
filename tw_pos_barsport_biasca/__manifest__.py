@@ -1,6 +1,6 @@
 {
     "name": "Bar Sport Biasca - Cassa",
-    "version": "19.0.2.3.0",
+    "version": "19.0.2.4.0",
     "category": "Sales/Point of Sale",
     "summary": "Cassa di L'Aperitivo Biasca in stile Vectron: tasti colorati per categoria, Bevande/Cucina, Contanti/Carta, Sconto 10%",
     "description": """
@@ -17,6 +17,8 @@ Personalizzazione della cassa per L'Aperitivo Biasca (ex Bar Sport Biasca).
 - Tasto «Sconto 10%» diretto nella riga dei pulsanti (modulo pos_discount).
 - Schermata Ordini: tasto «Storna tutto» che segna da rimborsare tutte le righe
   del ticket pagato (stesso permesso dello storno riservato).
+- Tasto «Pizza piccola» con l'icona di una pizza e la targhetta «S»; i tasti
+  con prezzo negativo (sconti) mostrano il prezzo.
 
 Solo grafica della cassa: nessun cambio a modelli o contabilità.
 """,

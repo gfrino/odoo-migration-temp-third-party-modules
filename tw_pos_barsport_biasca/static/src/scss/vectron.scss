@@ -183,6 +183,31 @@ $tw-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helveti
             font-variant-numeric: tabular-nums;
         }
 
+        // Key with a picture (e.g. «Pizza piccola»): icon in the top right corner
+        // (the bottom right corner holds the quantity badge).
+        &.tw-has-icon {
+            position: relative;
+
+            .product-name {
+                padding-right: 3.1rem;
+            }
+
+            .tw-icon {
+                position: absolute;
+                top: 0.45rem;
+                right: 0.45rem;
+                width: 2.7rem;
+                height: 2.7rem;
+                line-height: 0;
+
+                svg {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                }
+            }
+        }
+
         // «Prezzo libero <Categoria>»: same color, light diagonal stripes, pencil.
         &.tw-open-price {
             background-image: repeating-linear-gradient(

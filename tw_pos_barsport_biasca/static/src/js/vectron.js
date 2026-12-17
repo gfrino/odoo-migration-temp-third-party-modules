@@ -82,6 +82,9 @@ patch(CategorySelector.prototype, {
 
 const OPEN_PRICE_PREFIX = "prezzo libero";
 
+// Keys that get a picture on the card, matched by the start of the product name.
+const ICON_KEYS = [{ prefix: "pizza piccola", icon: "pizza-small" }];
+
 patch(ProductCard.prototype, {
     /** Category label of a «Prezzo libero <Categoria>» key, or "" for other products. */
     get twOpenPrice() {
@@ -91,6 +94,11 @@ patch(ProductCard.prototype, {
         }
         return name.slice(OPEN_PRICE_PREFIX.length).trim() || " ";
     },
+    /** Icon key of the product ("pizza-small"…), or "" when the key has no picture. */
+    get twIcon() {
+        const name = (this.props.product?.name || this.props.name || "").trim().toLowerCase();
+        return ICON_KEYS.find((key) => name.startsWith(key.prefix))?.icon || "";
+    },
     get twColor() {
         const product = this.props.product;
         const category = product?.pos_categ_ids?.[0];
@@ -98,7 +106,7 @@ patch(ProductCard.prototype, {
     },
     get twPrice() {
         const product = this.props.product;
-        if (this.props.isComboPopup || !product || this.twOpenPrice || !(product.list_price > 0)) {
+        if (this.props.isComboPopup || !product || this.twOpenPrice || !product.list_price) {
             return "";
         }
         try {

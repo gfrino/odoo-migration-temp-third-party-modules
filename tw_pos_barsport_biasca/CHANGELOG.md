@@ -1,5 +1,10 @@
 # Changelog — tw_pos_barsport_biasca
 
+## 19.0.2.4.0 (2026-12-17)
+- Tasto «Pizza piccola» (Variazioni, −3 CHF) riconoscibile: icona piatta di una pizza con
+  targhetta quadrata «S» nell'angolo in alto a destra (in basso resta la quantità) (riconosciuto dal nome del prodotto).
+- I tasti con prezzo negativo mostrano il prezzo (prima solo i prezzi maggiori di zero).
+
 ## 19.0.2.3.0 (2026-12-16)
 - Schermata Ordini, ticket pagato: tasto rosso «Storna tutto» che imposta da rimborsare tutte
   le righe con la quantità piena ancora rimborsabile; poi si preme il normale Rimborso.
