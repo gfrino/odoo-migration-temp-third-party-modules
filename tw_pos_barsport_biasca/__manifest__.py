@@ -1,6 +1,6 @@
 {
     "name": "Bar Sport Biasca - Cassa",
-    "version": "19.0.2.4.0",
+    "version": "19.0.2.5.0",
     "category": "Sales/Point of Sale",
     "summary": "Cassa di L'Aperitivo Biasca in stile Vectron: tasti colorati per categoria, Bevande/Cucina, Contanti/Carta, Sconto 10%",
     "description": """
@@ -19,8 +19,11 @@ Personalizzazione della cassa per L'Aperitivo Biasca (ex Bar Sport Biasca).
   del ticket pagato (stesso permesso dello storno riservato).
 - Tasto «Pizza piccola» con l'icona di una pizza e la targhetta «S»; i tasti
   con prezzo negativo (sconti) mostrano il prezzo.
+- Invio automatico in cucina: quando si lascia il tavolo (pianta Tavoli, altro
+  tavolo, altro ordine, lista Ordini) le righe non ancora inviate partono da sole
+  verso le stampanti, come con il tasto «Ordine».
 
-Solo grafica della cassa: nessun cambio a modelli o contabilità.
+Nessun cambio a modelli o contabilità.
 """,
     "author": "ticinoWEB",
     "website": "https://www.ticinoweb.com",
@@ -30,6 +33,7 @@ Solo grafica della cassa: nessun cambio a modelli o contabilità.
             "tw_pos_barsport_biasca/static/src/scss/control_buttons.scss",
             "tw_pos_barsport_biasca/static/src/scss/vectron.scss",
             "tw_pos_barsport_biasca/static/src/js/vectron.js",
+            "tw_pos_barsport_biasca/static/src/js/auto_send_kitchen.js",
             "tw_pos_barsport_biasca/static/src/xml/vectron.xml",
         ],
     },

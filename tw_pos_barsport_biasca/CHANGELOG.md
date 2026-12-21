@@ -1,5 +1,13 @@
 # Changelog — tw_pos_barsport_biasca
 
+## 19.0.2.5.0 (2026-12-21)
+- Invio automatico in cucina: quando il cameriere lascia il tavolo (torna alla pianta Tavoli,
+  anche dopo i 3 minuti di inattività, apre la lista Ordini, passa a un altro tavolo o ordine)
+  le righe non ancora inviate partono verso Cucina/Pizzeria come con il tasto «Ordine».
+  Una sola stampa per invio; niente invio per ordini pagati, rimborsi, «Dividi conto» e durante
+  trasferimento/unione di tavoli. Se stampa o rete falliscono: avviso rosso «Ordine X NON inviato
+  in cucina», la navigazione non si blocca. Il tasto «Ordine» resta.
+
 ## 19.0.2.4.0 (2026-12-17)
 - Tasto «Pizza piccola» (Variazioni, −3 CHF) riconoscibile: icona piatta di una pizza con
   targhetta quadrata «S» nell'angolo in alto a destra (in basso resta la quantità) (riconosciuto dal nome del prodotto).
