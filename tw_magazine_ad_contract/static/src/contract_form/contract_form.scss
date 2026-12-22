@@ -1,0 +1,465 @@
+// «Contratto pubblicità riviste»: the paper form on screen. Grey cards, light-blue format areas.
+.o_tw_adc {
+    --adc-paper: #ffffff;
+    --adc-card: #eceded;
+    --adc-ink: #1d2730;
+    --adc-muted: #6b7680;
+    --adc-line: #9aa3ab;
+    --adc-blue: #a9d0ea;
+    --adc-blue-strong: #3a86c8;
+    --adc-accent: #1f4e8c;
+    background: #f3f4f5;
+    color: var(--adc-ink);
+
+    .o_tw_adc_loading { padding: 3rem; text-align: center; }
+
+    .o_tw_adc_sheet {
+        max-width: 1180px;
+        margin: 1.25rem auto 6.5rem;
+        background: var(--adc-paper);
+        border-radius: 14px;
+        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 8px 24px rgba(16, 24, 40, 0.06);
+        padding: 1.75rem 2rem 1.25rem;
+    }
+
+    // Intestazione
+    .o_tw_adc_head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        border-bottom: 2px solid var(--adc-ink);
+        padding-bottom: 0.5rem;
+    }
+    .o_tw_adc_brand { display: flex; align-items: center; gap: 0.75rem; }
+    .o_tw_adc_logo { max-height: 44px; max-width: 220px; object-fit: contain; }
+    .o_tw_adc_company { font-size: 1.25rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .o_tw_adc_title {
+        margin: 0;
+        font-size: clamp(1.3rem, 2.6vw, 2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+    }
+    .o_tw_adc_meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 0.9rem 0 1rem;
+    }
+    .o_tw_adc_doc { display: flex; align-items: center; gap: 0.5rem; }
+    .o_tw_adc_number { font-weight: 700; font-size: 1.05rem; }
+    .o_tw_adc_signed_by {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0;
+        font-weight: 700;
+        white-space: nowrap;
+        .form-select { min-width: 220px; font-weight: 400; }
+    }
+    .o_tw_adc_alert { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    // Card grigie
+    .o_tw_adc_card {
+        background: var(--adc-card);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    // Campi «su riga» come sul cartaceo
+    .o_tw_adc_field {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        min-width: 0;
+        > label { margin: 0; white-space: nowrap; color: var(--adc-ink); }
+    }
+    .o_tw_adc_line {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid var(--adc-line);
+        background: transparent;
+        padding: 0.2rem 0.25rem;
+        font-size: 1.05rem;
+        color: var(--adc-ink);
+        border-radius: 0;
+        &:focus { outline: none; border-bottom: 2px solid var(--adc-blue-strong); background: rgba(255, 255, 255, 0.6); }
+        &[readonly] { border-bottom-style: dotted; }
+    }
+    textarea.o_tw_adc_line { resize: vertical; }
+
+    .o_tw_adc_client {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem 1.5rem;
+    }
+    .o_tw_adc_span2 { grid-column: span 2; }
+    .o_tw_adc_span3 { grid-column: span 3; }
+    .o_tw_adc_address {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr) minmax(0, 1.6fr);
+        gap: 1.5rem;
+    }
+    .o_tw_adc_chip {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.8rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 999px;
+        background: #d9f2e3;
+        color: #1e6b3d;
+        white-space: nowrap;
+        .btn-link { color: inherit; line-height: 1; }
+    }
+    .o_tw_adc_chip_new { background: #fff1d6; color: #8a5a00; }
+    .o_tw_adc_suggest {
+        position: absolute;
+        z-index: 20;
+        top: 100%;
+        left: 4.5rem;
+        right: 0;
+        list-style: none;
+        margin: 0.25rem 0 0;
+        padding: 0.25rem;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(16, 24, 40, 0.18);
+        button {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border: 0;
+            background: transparent;
+            padding: 0.45rem 0.6rem;
+            border-radius: 8px;
+            text-align: left;
+            &:hover, &:focus { background: #eef5fb; }
+        }
+    }
+
+    // Griglia formati + listino
+    .o_tw_adc_formats { margin: 0.5rem 0 1rem; overflow-x: auto; }
+    .o_tw_adc_grid {
+        display: grid;
+        grid-template-columns: 4.6rem repeat(var(--adc-cols), minmax(4.4rem, 1fr));
+        gap: 0 0.4rem;
+        min-width: 760px;
+    }
+    .o_tw_adc_corner { font-size: 0.72rem; color: var(--adc-muted); align-self: center; line-height: 1.2; }
+    .o_tw_adc_tile {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        border: 0;
+        background: transparent;
+        padding: 0 0 0.5rem;
+        cursor: pointer;
+        &:focus-visible { outline: 2px solid var(--adc-blue-strong); outline-offset: 2px; border-radius: 6px; }
+    }
+    .o_tw_adc_code {
+        align-self: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        line-height: 1.75rem;
+        border-radius: 50%;
+        font-weight: 600;
+        transition: background 0.15s, color 0.15s;
+    }
+    .o_tw_adc_page {
+        position: relative;
+        display: block;
+        aspect-ratio: 210 / 230;
+        border: 1px solid #8f979e;
+        background: #fff;
+        overflow: hidden;
+        transition: box-shadow 0.15s, transform 0.15s;
+    }
+    .o_tw_adc_size {
+        position: absolute;
+        top: 0.25rem;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        font-size: 0.72rem;
+        line-height: 1.15;
+        text-align: center;
+        padding: 0 0.15rem;
+    }
+    .o_tw_adc_area { position: absolute; background: var(--adc-blue); }
+    .o_tw_adc_fname {
+        position: absolute;
+        bottom: 0.3rem;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        font-size: 0.78rem;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .o_tw_adc_tile:hover .o_tw_adc_page { box-shadow: 0 4px 12px rgba(16, 24, 40, 0.15); transform: translateY(-1px); }
+    .o_tw_adc_tile_used .o_tw_adc_code { box-shadow: inset 0 0 0 1.5px var(--adc-ink); }
+    .o_tw_adc_tile_active {
+        .o_tw_adc_code { background: var(--adc-accent); color: #fff; box-shadow: none; }
+        .o_tw_adc_page { border: 2px solid var(--adc-accent); box-shadow: 0 0 0 3px rgba(31, 78, 140, 0.18); }
+        .o_tw_adc_area { background: #7fb7e0; }
+    }
+    .o_tw_adc_tier, .o_tw_adc_price {
+        border-bottom: 1px solid #c9ced3;
+        padding: 0.3rem 0.2rem;
+        white-space: nowrap;
+    }
+    .o_tw_adc_tier { font-size: 0.92rem; }
+    .o_tw_adc_price {
+        text-align: right;
+        font-size: 0.95rem;
+        small { font-size: 0.6rem; color: var(--adc-muted); }
+    }
+    .o_tw_adc_price_col { background: #f2f7fc; }
+    .o_tw_adc_price_used { background: var(--adc-accent) !important; color: #fff; font-weight: 700; border-radius: 6px; small { color: #dce8f5; } }
+    .o_tw_adc_fine {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        color: var(--adc-muted);
+        margin-top: 0.35rem;
+        min-width: 760px;
+    }
+
+    // Riviste
+    .o_tw_adc_mags { padding: 0.75rem 1.25rem; }
+    .o_tw_adc_mags_head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.88rem;
+        padding-bottom: 0.5rem;
+    }
+    .o_tw_adc_year {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
+        strong { font-size: 1.05rem; min-width: 3rem; text-align: center; }
+    }
+    .o_tw_adc_mag {
+        display: grid;
+        grid-template-columns: 2.2rem minmax(0, 1fr) 8rem;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.65rem 0;
+        border-top: 1px solid #cfd4d8;
+    }
+    .o_tw_adc_mag_name {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-weight: 800;
+        font-size: 1.02rem;
+        text-align: center;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        max-height: 7.5rem;
+    }
+    .o_tw_adc_mag_body { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .o_tw_adc_mag_format {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        label { margin: 0; color: var(--adc-muted); }
+    }
+    .o_tw_adc_fmt_select {
+        border: 1px solid #a7afb6;
+        border-radius: 6px;
+        background: #fff;
+        padding: 0.15rem 0.4rem;
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 9rem;
+        max-width: 14rem;
+    }
+    .o_tw_adc_all { white-space: nowrap; }
+    .o_tw_adc_issues {
+        display: grid;
+        grid-template-columns: 3.8rem repeat(var(--adc-issues), minmax(0, 1fr));
+        gap: 0.3rem;
+        align-items: center;
+    }
+    .o_tw_adc_issues_label { color: var(--adc-muted); }
+    .o_tw_adc_issue {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        border: 0;
+        background: transparent;
+        padding: 0.3rem 0.15rem;
+        border-radius: 8px;
+        cursor: pointer;
+        min-height: 2.6rem;
+        &:hover { background: rgba(255, 255, 255, 0.65); }
+        &:focus-visible { outline: 2px solid var(--adc-blue-strong); }
+    }
+    .o_tw_adc_issue_name { font-size: 0.8rem; white-space: nowrap; }
+    .o_tw_adc_box {
+        flex: none;
+        width: 1.7rem;
+        height: 1.7rem;
+        border: 1.5px solid #8f979e;
+        border-radius: 4px;
+        background: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.95rem;
+    }
+    .o_tw_adc_issue[aria-checked="true"] {
+        .o_tw_adc_box { background: var(--adc-accent); border-color: var(--adc-accent); color: #fff; }
+        .o_tw_adc_issue_name { font-weight: 700; }
+    }
+    .o_tw_adc_mag_sum {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        white-space: nowrap;
+        strong { font-size: 1.05rem; }
+    }
+    .o_tw_adc_legend {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        border-top: 1px solid #cfd4d8;
+        padding-top: 0.6rem;
+        font-size: 0.88rem;
+    }
+    .o_tw_adc_toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        cursor: pointer;
+        white-space: nowrap;
+        input { width: 1.25rem; height: 1.25rem; accent-color: var(--adc-accent); }
+    }
+
+    // Materiale
+    .o_tw_adc_instructions { margin: 0 0 0.75rem; }
+    .o_tw_adc_row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .o_tw_adc_draft input { width: 1.6rem; height: 1.6rem; }
+
+    // Importi
+    .o_tw_adc_totals { display: flex; flex-direction: column; gap: 0.9rem; }
+    .o_tw_adc_amount_row { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; }
+    .o_tw_adc_amount_label { white-space: nowrap; margin: 0; min-width: 9.5rem; }
+    .o_tw_adc_amount { font-size: 1.5rem; font-weight: 700; min-width: 6rem; }
+    .o_tw_adc_struck { text-decoration: line-through; color: var(--adc-muted); font-weight: 500; font-size: 1.2rem; }
+    .o_tw_adc_discount {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        flex: 1 1 14rem;
+        margin: 0;
+        span { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+        .o_tw_adc_line { font-size: 1.4rem; font-weight: 700; max-width: 12rem; }
+    }
+    .o_tw_adc_vat { margin-left: auto; white-space: nowrap; }
+    .o_tw_adc_sign_row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .o_tw_adc_amount_row .o_tw_adc_line, .o_tw_adc_place .o_tw_adc_line, .o_tw_adc_row .o_tw_adc_line { width: auto; flex: 1 1 12rem; }
+    .o_tw_adc_place { flex-wrap: wrap; .o_tw_adc_date { flex: 0 0 10rem; } }
+    .o_tw_adc_signature {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+    .o_tw_adc_signature_box {
+        display: flex;
+        flex-direction: column;
+        min-height: 5.5rem;
+        padding: 0.6rem 0.8rem;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px dashed var(--adc-line);
+        em { margin-top: auto; font-size: 0.8rem; }
+    }
+    .o_tw_adc_notes { align-items: flex-start; }
+
+    .o_tw_adc_footer {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--adc-ink);
+        padding-top: 0.25rem;
+    }
+
+    // Sola lettura (preventivo già creato)
+    .o_tw_adc_readonly {
+        .o_tw_adc_tile, .o_tw_adc_issue { cursor: default; }
+        .o_tw_adc_tile:hover .o_tw_adc_page { box-shadow: none; transform: none; }
+    }
+
+    // Barra azioni
+    .o_tw_adc_bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(6px);
+        border-top: 1px solid #dde1e5;
+    }
+    .o_tw_adc_bar_inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0.7rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .o_tw_adc_bar_total {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        white-space: nowrap;
+        strong { font-size: 1.35rem; }
+    }
+    .o_tw_adc_bar_actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_tw_adc {
+        .o_tw_adc_sheet { margin: 0 0 6.5rem; border-radius: 0; padding: 1rem; }
+        .o_tw_adc_client { grid-template-columns: minmax(0, 1fr); }
+        .o_tw_adc_span2, .o_tw_adc_span3 { grid-column: auto; }
+        .o_tw_adc_address { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+        .o_tw_adc_field { flex-wrap: wrap; }
+        .o_tw_adc_mag { grid-template-columns: minmax(0, 1fr); }
+        .o_tw_adc_mag_name { writing-mode: horizontal-tb; transform: none; text-align: left; max-height: none; }
+        .o_tw_adc_mag_sum { align-items: flex-start; flex-direction: row; gap: 0.75rem; }
+        .o_tw_adc_issues { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .o_tw_adc_issues_label { grid-column: 1 / -1; }
+        .o_tw_adc_sign_row { grid-template-columns: minmax(0, 1fr); }
+        .o_tw_adc_suggest { left: 0; }
+    }
+}

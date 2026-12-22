@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="magazine_rivista" model="tw.ad.magazine">
+        <field name="name">La Rivista</field>
+        <field name="sequence">10</field>
+        <field name="color">#1f4e8c</field>
+        <field name="periodicity">monthly</field>
+    </record>
+    <record id="issue_rivista_01" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">GEN</field>
+        <field name="long_name">Gennaio</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="issue_rivista_02" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">FEB</field>
+        <field name="long_name">Febbraio</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="issue_rivista_03" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">MAR</field>
+        <field name="long_name">Marzo</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="issue_rivista_04" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">APR</field>
+        <field name="long_name">Aprile</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="issue_rivista_05" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">MAG</field>
+        <field name="long_name">Maggio</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="issue_rivista_06" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">GIU</field>
+        <field name="long_name">Giugno</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="issue_rivista_07" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">LUG–AGO</field>
+        <field name="long_name">Luglio–Agosto</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="issue_rivista_08" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">SET</field>
+        <field name="long_name">Settembre</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="issue_rivista_09" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">OTT</field>
+        <field name="long_name">Ottobre</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="issue_rivista_10" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">NOV</field>
+        <field name="long_name">Novembre</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="issue_rivista_11" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_rivista"/>
+        <field name="name">DIC</field>
+        <field name="long_name">Dicembre</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="magazine_turrita" model="tw.ad.magazine">
+        <field name="name">Turrita</field>
+        <field name="sequence">20</field>
+        <field name="color">#c0392b</field>
+        <field name="periodicity">monthly</field>
+    </record>
+    <record id="issue_turrita_01" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">GEN</field>
+        <field name="long_name">Gennaio</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="issue_turrita_02" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">FEB</field>
+        <field name="long_name">Febbraio</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="issue_turrita_03" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">MAR</field>
+        <field name="long_name">Marzo</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="issue_turrita_04" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">APR</field>
+        <field name="long_name">Aprile</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="issue_turrita_05" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">MAG</field>
+        <field name="long_name">Maggio</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="issue_turrita_06" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">GIU</field>
+        <field name="long_name">Giugno</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="issue_turrita_07" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">LUG–AGO</field>
+        <field name="long_name">Luglio–Agosto</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="issue_turrita_08" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">SET</field>
+        <field name="long_name">Settembre</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="issue_turrita_09" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">OTT</field>
+        <field name="long_name">Ottobre</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="issue_turrita_10" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">NOV</field>
+        <field name="long_name">Novembre</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="issue_turrita_11" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_turrita"/>
+        <field name="name">DIC</field>
+        <field name="long_name">Dicembre</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="magazine_ceresio" model="tw.ad.magazine">
+        <field name="name">Ceresio</field>
+        <field name="sequence">30</field>
+        <field name="color">#b03a2e</field>
+        <field name="periodicity">bimonthly</field>
+    </record>
+    <record id="issue_ceresio_01" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_ceresio"/>
+        <field name="name">GEN–FEB</field>
+        <field name="long_name">Gennaio–Febbraio</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="issue_ceresio_02" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_ceresio"/>
+        <field name="name">MAR–APR</field>
+        <field name="long_name">Marzo–Aprile</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="issue_ceresio_03" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_ceresio"/>
+        <field name="name">MAG–GIU</field>
+        <field name="long_name">Maggio–Giugno</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="issue_ceresio_04" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_ceresio"/>
+        <field name="name">LUG–AGO</field>
+        <field name="long_name">Luglio–Agosto</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="issue_ceresio_05" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_ceresio"/>
+        <field name="name">SET–OTT</field>
+        <field name="long_name">Settembre–Ottobre</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="issue_ceresio_06" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_ceresio"/>
+        <field name="name">NOV–DIC</field>
+        <field name="long_name">Novembre–Dicembre</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="magazine_mendrisiotto" model="tw.ad.magazine">
+        <field name="name">il Mendrisiotto</field>
+        <field name="sequence">40</field>
+        <field name="color">#3d3d3d</field>
+        <field name="periodicity">bimonthly</field>
+    </record>
+    <record id="issue_mendrisiotto_01" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_mendrisiotto"/>
+        <field name="name">GEN–FEB</field>
+        <field name="long_name">Gennaio–Febbraio</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="issue_mendrisiotto_02" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_mendrisiotto"/>
+        <field name="name">MAR–APR</field>
+        <field name="long_name">Marzo–Aprile</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="issue_mendrisiotto_03" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_mendrisiotto"/>
+        <field name="name">MAG–GIU</field>
+        <field name="long_name">Maggio–Giugno</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="issue_mendrisiotto_04" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_mendrisiotto"/>
+        <field name="name">LUG–AGO</field>
+        <field name="long_name">Luglio–Agosto</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="issue_mendrisiotto_05" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_mendrisiotto"/>
+        <field name="name">SET–OTT</field>
+        <field name="long_name">Settembre–Ottobre</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="issue_mendrisiotto_06" model="tw.ad.issue">
+        <field name="magazine_id" ref="magazine_mendrisiotto"/>
+        <field name="name">NOV–DIC</field>
+        <field name="long_name">Novembre–Dicembre</field>
+        <field name="sequence">6</field>
+    </record>
+</odoo>

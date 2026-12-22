@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_contract_form" model="ir.actions.client">
+        <field name="name">Nuovo contratto pubblicità</field>
+        <field name="tag">tw_magazine_ad_contract.contract_form</field>
+        <field name="path">contratto-pubblicita</field>
+    </record>
+
+    <record id="view_ad_contract_list" model="ir.ui.view">
+        <field name="name">tw.ad.contract.list</field>
+        <field name="model">tw.ad.contract</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-success="state == 'quoted'">
+                <header>
+                    <button name="%(action_contract_form)d" type="action" string="Nuovo contratto" class="btn-primary" display="always"/>
+                </header>
+                <field name="name"/>
+                <field name="date_signed"/>
+                <field name="partner_id"/>
+                <field name="company_name" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="year"/>
+                <field name="issue_count" sum="Uscite"/>
+                <field name="amount_final" sum="Totale"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="sale_order_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'quoted'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ad_contract_form" model="ir.ui.view">
+        <field name="name">tw.ad.contract.form</field>
+        <field name="model">tw.ad.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_form" type="object" string="Apri nel modulo" class="btn-primary" icon="edit_note"/>
+                    <button name="action_create_quotation" type="object" string="Crea il preventivo" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Annulla" invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Riporta in bozza" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,quoted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_order" type="object" class="oe_stat_button" icon="request_quote" invisible="not sale_order_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Preventivo</span>
+                                <field name="sale_order_id" readonly="1" class="o_stat_value"/>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Cliente">
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="company_name" readonly="state != 'draft'"/>
+                            <field name="street" readonly="state != 'draft'"/>
+                            <label for="zip" string="CAP e località"/>
+                            <div class="d-flex gap-2">
+                                <field name="zip" class="w-25" readonly="state != 'draft'"/>
+                                <field name="city" readonly="state != 'draft'"/>
+                            </div>
+                            <field name="phone" widget="phone" readonly="state != 'draft'"/>
+                            <field name="contact_name" readonly="state != 'draft'"/>
+                            <field name="email" widget="email" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Contratto">
+                            <field name="user_id" readonly="state != 'draft'"/>
+                            <field name="year" options="{'format': false}" readonly="1"/>
+                            <field name="draft_requested" readonly="1"/>
+                            <field name="banner_link" widget="url" readonly="1"/>
+                            <field name="exclusive_position" readonly="1" invisible="not exclusive_position"/>
+                            <field name="advertorial" readonly="1" invisible="not advertorial"/>
+                            <field name="place" readonly="state != 'draft'"/>
+                            <field name="date_signed" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="magazine_id"/>
+                            <field name="format_id"/>
+                            <field name="issue_ids" widget="many2many_tags"/>
+                            <field name="issue_count"/>
+                            <field name="unit_price"/>
+                            <field name="subtotal"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <group>
+                        <group>
+                            <field name="payment_note" readonly="state != 'draft'"/>
+                            <field name="note" readonly="state != 'draft'"/>
+                        </group>
+                        <group class="oe_subtotal_footer">
+                            <field name="amount_list"/>
+                            <field name="amount_discounted" readonly="1" invisible="not amount_discounted"/>
+                            <field name="amount_final" class="oe_subtotal_footer_separator"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ad_contract_search" model="ir.ui.view">
+        <field name="name">tw.ad.contract.search</field>
+        <field name="model">tw.ad.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="company_name"/>
+                <field name="user_id"/>
+                <filter name="draft" string="Bozze" domain="[('state', '=', 'draft')]"/>
+                <filter name="quoted" string="Con preventivo" domain="[('state', '=', 'quoted')]"/>
+                <filter name="mine" string="Miei" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_user" string="Stipulato da" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_year" string="Anno" context="{'group_by': 'year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ad_contract" model="ir.actions.act_window">
+        <field name="name">Contratti pubblicità</field>
+        <field name="res_model">tw.ad.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="path">contratti-pubblicita</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nessun contratto pubblicità</p>
+            <p>Compila il modulo «Contratto pubblicità riviste»: Odoo calcola il prezzo e crea il preventivo con una riga per uscita.</p>
+        </field>
+    </record>
+</odoo>

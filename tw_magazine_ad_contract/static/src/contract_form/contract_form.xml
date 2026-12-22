@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tw_magazine_ad_contract.ContractForm">
+        <div class="o_action o_tw_adc h-100 overflow-auto">
+            <div t-if="this.state.loading and !this.state.data" class="o_tw_adc_loading text-muted">
+                <i class="oi oi-spin" data-icon="progress_activity" aria-hidden="true"/> Caricamento…
+            </div>
+            <div t-if="this.state.data" class="o_tw_adc_sheet" t-att-class="{'o_tw_adc_readonly': this.readonly}">
+                <t t-set="data" t-value="this.state.data"/>
+                <t t-set="form" t-value="this.state.form"/>
+
+                <!-- Intestazione -->
+                <header class="o_tw_adc_head">
+                    <div class="o_tw_adc_brand">
+                        <img t-if="data.company.logo" t-att-src="data.company.logo" alt="" class="o_tw_adc_logo"/>
+                        <span class="o_tw_adc_company" t-out="data.company.name"/>
+                    </div>
+                    <h1 class="o_tw_adc_title">Contratto pubblicità riviste</h1>
+                </header>
+                <div class="o_tw_adc_meta">
+                    <div class="o_tw_adc_doc">
+                        <span t-if="form.name" class="o_tw_adc_number" t-out="form.name"/>
+                        <span t-if="form.state === 'draft' and form.id" class="badge text-bg-info">Bozza</span>
+                        <span t-if="form.state === 'quoted'" class="badge text-bg-success">Preventivo creato</span>
+                        <span t-if="form.state === 'cancel'" class="badge text-bg-secondary">Annullato</span>
+                    </div>
+                    <label class="o_tw_adc_signed_by">
+                        <span>Stipulato da:</span>
+                        <select class="form-select" t-att-disabled="this.readonly" t-on-change="(ev) => this.setUser(ev)">
+                            <t t-foreach="data.users" t-as="user" t-key="user.id">
+                                <option t-att-value="user.id" t-att-selected="user.id === form.user_id" t-out="user.name"/>
+                            </t>
+                        </select>
+                    </label>
+                </div>
+
+                <div t-if="form.state === 'quoted'" class="alert alert-success o_tw_adc_alert" role="status">
+                    <span>Il preventivo <strong t-out="form.sale_order_name"/> è stato creato da questo contratto.</span>
+                    <button type="button" class="btn btn-sm btn-success" t-on-click="() => this.openOrder()">Apri il preventivo</button>
+                </div>
+
+                <!-- Cliente -->
+                <section class="o_tw_adc_card o_tw_adc_client" aria-label="Dati del cliente">
+                    <div class="o_tw_adc_field o_tw_adc_span3 position-relative">
+                        <label for="adc_company">Azienda:</label>
+                        <input id="adc_company" class="o_tw_adc_line" autocomplete="off" t-att-readonly="this.readonly"
+                               placeholder="Nome dell'azienda: scrivi per cercare un cliente"
+                               t-att-value="form.company_name" t-on-input="(ev) => this.onCompanyInput(ev)"
+                               t-on-blur="() => this.onCompanyBlur()"/>
+                        <span t-if="form.partner_id" class="o_tw_adc_chip">
+                            <i class="oi" data-icon="check_circle" aria-hidden="true"/> Cliente in Odoo
+                            <button t-if="!this.readonly" type="button" class="btn btn-link p-0" aria-label="Scollega il cliente" t-on-click="() => this.clearPartner()">
+                                <i class="oi" data-icon="close" aria-hidden="true"/>
+                            </button>
+                        </span>
+                        <span t-elif="form.company_name and !this.readonly" class="o_tw_adc_chip o_tw_adc_chip_new">Cliente nuovo</span>
+                        <ul t-if="this.state.showSuggestions" class="o_tw_adc_suggest" role="listbox">
+                            <t t-foreach="this.state.suggestions" t-as="partner" t-key="partner.id">
+                                <li role="option">
+                                    <button type="button" t-on-mousedown.prevent="() => this.pickPartner(partner)">
+                                        <strong t-out="partner.label"/>
+                                        <small class="text-muted" t-out="this.joinParts([partner.street, this.joinParts([partner.zip, partner.city], ' ')], ', ')"/>
+                                    </button>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                    <div class="o_tw_adc_field o_tw_adc_span3 o_tw_adc_address">
+                        <div class="o_tw_adc_field">
+                            <label for="adc_street">Via:</label>
+                            <input id="adc_street" class="o_tw_adc_line" t-att-readonly="this.readonly" t-att-value="form.street" t-on-input="(ev) => this.setField('street', ev)"/>
+                        </div>
+                        <div class="o_tw_adc_field o_tw_adc_zip">
+                            <label for="adc_zip">CAP:</label>
+                            <input id="adc_zip" class="o_tw_adc_line" inputmode="numeric" t-att-readonly="this.readonly" t-att-value="form.zip" t-on-input="(ev) => this.setField('zip', ev)"/>
+                        </div>
+                        <div class="o_tw_adc_field">
+                            <label for="adc_city">Località:</label>
+                            <input id="adc_city" class="o_tw_adc_line" t-att-readonly="this.readonly" t-att-value="form.city" t-on-input="(ev) => this.setField('city', ev)"/>
+                        </div>
+                    </div>
+                    <div class="o_tw_adc_field">
+                        <label for="adc_phone">Telefono:</label>
+                        <input id="adc_phone" type="tel" class="o_tw_adc_line" t-att-readonly="this.readonly" t-att-value="form.phone" t-on-input="(ev) => this.setField('phone', ev)"/>
+                    </div>
+                    <div class="o_tw_adc_field o_tw_adc_span2">
+                        <label for="adc_contact">Persona responsabile:</label>
+                        <input id="adc_contact" class="o_tw_adc_line" t-att-readonly="this.readonly" t-att-value="form.contact_name" t-on-input="(ev) => this.setField('contact_name', ev)"/>
+                    </div>
+                    <div class="o_tw_adc_field o_tw_adc_span3">
+                        <label for="adc_email">E-mail:</label>
+                        <input id="adc_email" type="email" class="o_tw_adc_line" t-att-readonly="this.readonly" t-att-value="form.email" t-on-input="(ev) => this.setField('email', ev)"/>
+                    </div>
+                </section>
+
+                <!-- Formati e listino -->
+                <section class="o_tw_adc_formats" aria-label="Formati e prezzi">
+                    <div class="o_tw_adc_grid" t-att-style="'--adc-cols:' + data.formats.length">
+                        <div class="o_tw_adc_corner">Abbondanza<br/>= 3 mm</div>
+                        <t t-foreach="data.formats" t-as="format" t-key="format.id">
+                            <button type="button" class="o_tw_adc_tile"
+                                    t-att-class="{'o_tw_adc_tile_active': format.id === this.state.activeFormatId, 'o_tw_adc_tile_used': this.isFormatUsed(format)}"
+                                    t-att-aria-pressed="format.id === this.state.activeFormatId ? 'true' : 'false'"
+                                    t-att-title="'Formato ' + format.code + ' · ' + format.name"
+                                    t-on-click="() => this.pickFormat(format)">
+                                <span class="o_tw_adc_code" t-out="format.code"/>
+                                <span class="o_tw_adc_page">
+                                    <span class="o_tw_adc_size" t-out="format.size"/>
+                                    <span class="o_tw_adc_area" t-att-style="this.previewStyle(format)"/>
+                                    <span class="o_tw_adc_fname" t-out="format.name"/>
+                                </span>
+                            </button>
+                        </t>
+                        <t t-foreach="data.tiers" t-as="tier" t-key="tier">
+                            <div class="o_tw_adc_tier"><t t-out="tier"/> <t t-if="tier === 1">uscita</t><t t-else="">uscite</t></div>
+                            <t t-foreach="data.formats" t-as="format" t-key="format.id">
+                                <div class="o_tw_adc_price" t-att-class="{'o_tw_adc_price_used': this.isCellUsed(format, tier), 'o_tw_adc_price_col': format.id === this.state.activeFormatId}">
+                                    <small t-out="data.company.currency"/> <t t-out="this.tierPrice(format, tier)"/>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                    <div class="o_tw_adc_fine">
+                        <span>Con riserva di modifiche tecniche e prezzi.</span>
+                        <span>Il numero delle uscite è da intendersi per singola rivista.</span>
+                        <span>I prezzi in franchi si riferiscono ad ogni singola uscita.</span>
+                    </div>
+                </section>
+
+                <!-- Riviste e uscite -->
+                <section class="o_tw_adc_card o_tw_adc_mags" aria-label="Uscite per rivista">
+                    <div class="o_tw_adc_mags_head">
+                        <span class="text-muted">Tocca un formato qui sopra, poi le uscite. Ogni rivista può avere il suo formato.</span>
+                        <div class="o_tw_adc_year" role="group" aria-label="Anno delle uscite">
+                            <span>Anno</span>
+                            <button type="button" class="btn btn-sm btn-light" aria-label="Anno precedente" t-att-disabled="this.readonly" t-on-click="() => this.setYear(-1)">
+                                <i class="oi" data-icon="chevron_left" aria-hidden="true"/>
+                            </button>
+                            <strong t-out="form.year"/>
+                            <button type="button" class="btn btn-sm btn-light" aria-label="Anno successivo" t-att-disabled="this.readonly" t-on-click="() => this.setYear(1)">
+                                <i class="oi" data-icon="chevron_right" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </div>
+                    <t t-foreach="data.magazines" t-as="magazine" t-key="magazine.id">
+                        <t t-set="line" t-value="this.magazineLine(magazine.id)"/>
+                        <div class="o_tw_adc_mag">
+                            <div class="o_tw_adc_mag_name" t-att-style="'color:' + magazine.color" t-out="magazine.name"/>
+                            <div class="o_tw_adc_mag_body">
+                                <div class="o_tw_adc_mag_format">
+                                    <label t-att-for="'adc_fmt_' + magazine.id">Formato:</label>
+                                    <select t-att-id="'adc_fmt_' + magazine.id" class="o_tw_adc_fmt_select" t-att-disabled="this.readonly"
+                                            t-on-change="(ev) => this.setLineFormat(line, ev)">
+                                        <option value="" t-att-selected="!line.format_id">–</option>
+                                        <t t-foreach="data.formats" t-as="format" t-key="format.id">
+                                            <option t-att-value="format.id" t-att-selected="format.id === line.format_id" t-out="format.code + ' · ' + format.name"/>
+                                        </t>
+                                    </select>
+                                    <button t-if="!this.readonly" type="button" class="btn btn-link btn-sm o_tw_adc_all" t-on-click="() => this.toggleAllIssues(line, magazine)">
+                                        <t t-if="line.issue_ids.length === magazine.issues.length">Nessuna</t>
+                                        <t t-else="">Tutte</t>
+                                    </button>
+                                </div>
+                                <div class="o_tw_adc_issues" t-att-style="'--adc-issues:' + magazine.issues.length">
+                                    <span class="o_tw_adc_issues_label">Uscite:</span>
+                                    <t t-foreach="magazine.issues" t-as="issue" t-key="issue.id">
+                                        <t t-set="checked" t-value="line.issue_ids.includes(issue.id)"/>
+                                        <button type="button" class="o_tw_adc_issue" role="checkbox"
+                                                t-att-aria-checked="checked ? 'true' : 'false'"
+                                                t-att-aria-label="magazine.name + ' ' + issue.name + ' ' + form.year"
+                                                t-on-click="() => this.toggleIssue(line, issue)">
+                                            <span class="o_tw_adc_issue_name" t-out="checked ? this.issueLabel(issue) : issue.name"/>
+                                            <span class="o_tw_adc_box" aria-hidden="true">
+                                                <t t-if="checked and line.format_id" t-out="this.formatOf(line).code"/>
+                                            </span>
+                                        </button>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="o_tw_adc_mag_sum">
+                                <t t-if="this.lineCount(line)">
+                                    <small class="text-muted"><t t-out="this.lineCount(line)"/> × <t t-out="this.fmt(this.lineUnitPrice(line))"/></small>
+                                    <strong><t t-out="data.company.currency"/> <t t-out="this.fmt(this.lineTotal(line))"/></strong>
+                                </t>
+                                <span t-else="" class="text-muted">–</span>
+                            </div>
+                        </div>
+                    </t>
+                    <div class="o_tw_adc_legend">
+                        <label class="o_tw_adc_toggle">
+                            <input type="checkbox" t-att-checked="form.exclusive_position" t-att-disabled="this.readonly" t-on-change="(ev) => this.setBool('exclusive_position', ev)"/>
+                            <span><strong>PE</strong> = Posizionamento esclusivo sotto testo</span>
+                        </label>
+                        <label class="o_tw_adc_toggle">
+                            <input type="checkbox" t-att-checked="form.advertorial" t-att-disabled="this.readonly" t-on-change="(ev) => this.setBool('advertorial', ev)"/>
+                            <span><strong>RP</strong> = Realizzazione pubbliredazionale</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Materiale -->
+                <section class="o_tw_adc_card o_tw_adc_material" aria-label="Materiale">
+                    <p t-if="data.company.instructions" class="o_tw_adc_instructions" t-out="data.company.instructions"/>
+                    <div class="o_tw_adc_row">
+                        <label class="o_tw_adc_toggle o_tw_adc_draft">
+                            <span>Bozza richiesta</span>
+                            <input type="checkbox" t-att-checked="form.draft_requested" t-att-disabled="this.readonly" t-on-change="(ev) => this.setBool('draft_requested', ev)"/>
+                        </label>
+                        <div class="o_tw_adc_field flex-grow-1">
+                            <label for="adc_banner">Link per banner:</label>
+                            <input id="adc_banner" type="url" class="o_tw_adc_line" placeholder="www.esempio.ch" t-att-readonly="this.readonly"
+                                   t-att-value="form.banner_link" t-on-input="(ev) => this.setField('banner_link', ev)"/>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Importi, pagamento, firma -->
+                <section class="o_tw_adc_card o_tw_adc_totals" aria-label="Importo e pagamento">
+                    <div class="o_tw_adc_amount_row">
+                        <span class="o_tw_adc_amount_label">Importo totale <small t-out="data.company.currency"/>:</span>
+                        <span class="o_tw_adc_amount" t-att-class="{'o_tw_adc_struck': form.amount_discounted and form.amount_discounted &lt; this.amountList}" t-out="this.fmt(this.amountList)"/>
+                        <label class="o_tw_adc_discount">
+                            <span>Scontato</span>
+                            <input type="text" inputmode="decimal" class="o_tw_adc_line" placeholder="–" t-att-readonly="this.readonly"
+                                   t-att-value="form.amount_discounted ? this.fmt(form.amount_discounted) : ''" t-on-change="(ev) => this.setDiscount(ev)"/>
+                        </label>
+                        <span class="o_tw_adc_vat">+ IVA</span>
+                    </div>
+                    <div class="o_tw_adc_amount_row">
+                        <label for="adc_payment" class="o_tw_adc_amount_label">Pagamento <small t-out="data.company.currency"/>:</label>
+                        <input id="adc_payment" class="o_tw_adc_line flex-grow-1" placeholder="es. 6 × 220 per uscita, a 30 giorni" t-att-readonly="this.readonly"
+                               t-att-value="form.payment_note" t-on-input="(ev) => this.setField('payment_note', ev)"/>
+                        <span class="o_tw_adc_vat">+ IVA</span>
+                    </div>
+                    <div class="o_tw_adc_sign_row">
+                        <div class="o_tw_adc_field o_tw_adc_place">
+                            <label for="adc_place">Luogo e data:</label>
+                            <input id="adc_place" class="o_tw_adc_line" t-att-readonly="this.readonly" t-att-value="form.place" t-on-input="(ev) => this.setField('place', ev)"/>
+                            <input type="date" class="o_tw_adc_line o_tw_adc_date" aria-label="Data" t-att-readonly="this.readonly"
+                                   t-att-value="form.date_signed" t-on-change="(ev) => this.setField('date_signed', ev)"/>
+                        </div>
+                        <div class="o_tw_adc_signature">
+                            <span>Firma per accettazione:</span>
+                            <div class="o_tw_adc_signature_box">
+                                <strong t-out="form.company_name or '—'"/>
+                                <small t-if="form.street" t-out="form.street"/>
+                                <small t-if="form.zip or form.city" t-out="this.joinParts([form.zip, form.city], ' ')"/>
+                                <em class="text-muted">Il cliente firma online il preventivo</em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_tw_adc_field o_tw_adc_notes">
+                        <label for="adc_note">Note:</label>
+                        <textarea id="adc_note" class="o_tw_adc_line" rows="2" placeholder="es. Spazio online omaggio" t-att-readonly="this.readonly"
+                                  t-att-value="form.note" t-on-input="(ev) => this.setField('note', ev)"/>
+                    </div>
+                </section>
+
+                <footer class="o_tw_adc_footer">
+                    <t t-out="this.companyLine"/>
+                </footer>
+            </div>
+
+            <!-- Barra azioni -->
+            <div t-if="this.state.data" class="o_tw_adc_bar">
+                <div class="o_tw_adc_bar_inner">
+                    <div class="o_tw_adc_bar_total">
+                        <small class="text-muted"><t t-out="this.issueCount"/> <t t-if="this.issueCount === 1">uscita</t><t t-else="">uscite</t></small>
+                        <strong><t t-out="this.state.data.company.currency"/> <t t-out="this.fmt(this.amountFinal)"/></strong>
+                        <small class="text-muted">+ IVA</small>
+                    </div>
+                    <div class="o_tw_adc_bar_actions">
+                        <button type="button" class="btn btn-light" t-on-click="() => this.openList()">
+                            <i class="oi" data-icon="list" aria-hidden="true"/> Contratti
+                        </button>
+                        <t t-if="!this.readonly">
+                            <button type="button" class="btn btn-secondary" t-att-disabled="this.state.saving" t-on-click="() => this.save()">Salva bozza</button>
+                            <button type="button" class="btn btn-primary" t-att-disabled="this.state.saving" t-on-click="() => this.createQuotation()">
+                                <i class="oi" data-icon="request_quote" aria-hidden="true"/> Crea il preventivo
+                            </button>
+                        </t>
+                        <t t-else="">
+                            <button t-if="this.state.form.sale_order_id" type="button" class="btn btn-secondary" t-on-click="() => this.openOrder()">Apri il preventivo</button>
+                            <button type="button" class="btn btn-primary" t-on-click="() => this.newContract()">
+                                <i class="oi" data-icon="add" aria-hidden="true"/> Nuovo contratto
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

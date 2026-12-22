@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_ad_magazine_user,Riviste (venditori),tw.ad.magazine,sales_team.group_sale_salesman,r,
+access_ad_magazine_manager,Riviste (responsabili),tw.ad.magazine,sales_team.group_sale_manager,crud,
+access_ad_issue_user,Uscite (venditori),tw.ad.issue,sales_team.group_sale_salesman,r,
+access_ad_issue_manager,Uscite (responsabili),tw.ad.issue,sales_team.group_sale_manager,crud,
+access_ad_format_user,Formati (venditori),tw.ad.format,sales_team.group_sale_salesman,r,
+access_ad_format_manager,Formati (responsabili),tw.ad.format,sales_team.group_sale_manager,crud,
+access_ad_format_price_user,Listino (venditori),tw.ad.format.price,sales_team.group_sale_salesman,r,
+access_ad_format_price_manager,Listino (responsabili),tw.ad.format.price,sales_team.group_sale_manager,crud,
+access_ad_contract_user,Contratti (venditori),tw.ad.contract,sales_team.group_sale_salesman,cru,
+access_ad_contract_manager,Contratti (responsabili),tw.ad.contract,sales_team.group_sale_manager,crud,
+access_ad_contract_line_user,Righe contratto (venditori),tw.ad.contract.line,sales_team.group_sale_salesman,crud,
+rule_ad_contract_company,Contratti per azienda,tw.ad.contract,,crud,"[('company_id', 'in', company_ids)]"

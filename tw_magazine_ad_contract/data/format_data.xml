@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="format_a" model="tw.ad.format">
+        <field name="code">A</field>
+        <field name="name">Pavé cop SX</field>
+        <field name="size">105 x 30 mm</field>
+        <field name="sequence">10</field>
+        <field name="preview_left">0</field>
+        <field name="preview_top">88</field>
+        <field name="preview_width">50</field>
+        <field name="preview_height">12</field>
+    </record>
+    <record id="format_a_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_a"/>
+        <field name="min_issues">1</field>
+        <field name="price">450</field>
+    </record>
+    <record id="format_a_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_a"/>
+        <field name="min_issues">3</field>
+        <field name="price">400</field>
+    </record>
+    <record id="format_a_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_a"/>
+        <field name="min_issues">6</field>
+        <field name="price">350</field>
+    </record>
+    <record id="format_a_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_a"/>
+        <field name="min_issues">11</field>
+        <field name="price">330</field>
+    </record>
+    <record id="format_b" model="tw.ad.format">
+        <field name="code">B</field>
+        <field name="name">Pavé cop DX</field>
+        <field name="size">105 x 30 mm</field>
+        <field name="sequence">20</field>
+        <field name="preview_left">50</field>
+        <field name="preview_top">88</field>
+        <field name="preview_width">50</field>
+        <field name="preview_height">12</field>
+    </record>
+    <record id="format_b_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_b"/>
+        <field name="min_issues">1</field>
+        <field name="price">450</field>
+    </record>
+    <record id="format_b_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_b"/>
+        <field name="min_issues">3</field>
+        <field name="price">400</field>
+    </record>
+    <record id="format_b_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_b"/>
+        <field name="min_issues">6</field>
+        <field name="price">350</field>
+    </record>
+    <record id="format_b_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_b"/>
+        <field name="min_issues">11</field>
+        <field name="price">330</field>
+    </record>
+    <record id="format_c" model="tw.ad.format">
+        <field name="code">C</field>
+        <field name="name">2ª cop</field>
+        <field name="size">210 x 297 mm</field>
+        <field name="sequence">30</field>
+        <field name="preview_left">0</field>
+        <field name="preview_top">0</field>
+        <field name="preview_width">100</field>
+        <field name="preview_height">100</field>
+    </record>
+    <record id="format_c_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_c"/>
+        <field name="min_issues">1</field>
+        <field name="price">1550</field>
+    </record>
+    <record id="format_c_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_c"/>
+        <field name="min_issues">3</field>
+        <field name="price">1490</field>
+    </record>
+    <record id="format_c_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_c"/>
+        <field name="min_issues">6</field>
+        <field name="price">1440</field>
+    </record>
+    <record id="format_c_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_c"/>
+        <field name="min_issues">11</field>
+        <field name="price">1330</field>
+    </record>
+    <record id="format_d" model="tw.ad.format">
+        <field name="code">D</field>
+        <field name="name">3ª cop</field>
+        <field name="size">210 x 297 mm</field>
+        <field name="sequence">40</field>
+        <field name="preview_left">0</field>
+        <field name="preview_top">0</field>
+        <field name="preview_width">100</field>
+        <field name="preview_height">100</field>
+    </record>
+    <record id="format_d_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_d"/>
+        <field name="min_issues">1</field>
+        <field name="price">1500</field>
+    </record>
+    <record id="format_d_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_d"/>
+        <field name="min_issues">3</field>
+        <field name="price">1440</field>
+    </record>
+    <record id="format_d_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_d"/>
+        <field name="min_issues">6</field>
+        <field name="price">1390</field>
+    </record>
+    <record id="format_d_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_d"/>
+        <field name="min_issues">11</field>
+        <field name="price">1280</field>
+    </record>
+    <record id="format_e" model="tw.ad.format">
+        <field name="code">E</field>
+        <field name="name">4ª cop</field>
+        <field name="size">210 x 247 mm</field>
+        <field name="sequence">50</field>
+        <field name="preview_left">0</field>
+        <field name="preview_top">0</field>
+        <field name="preview_width">100</field>
+        <field name="preview_height">100</field>
+    </record>
+    <record id="format_e_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_e"/>
+        <field name="min_issues">1</field>
+        <field name="price">1600</field>
+    </record>
+    <record id="format_e_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_e"/>
+        <field name="min_issues">3</field>
+        <field name="price">1540</field>
+    </record>
+    <record id="format_e_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_e"/>
+        <field name="min_issues">6</field>
+        <field name="price">1490</field>
+    </record>
+    <record id="format_e_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_e"/>
+        <field name="min_issues">11</field>
+        <field name="price">1380</field>
+    </record>
+    <record id="format_f" model="tw.ad.format">
+        <field name="code">F</field>
+        <field name="name">1 pag</field>
+        <field name="size">210 x 297 mm</field>
+        <field name="sequence">60</field>
+        <field name="preview_left">0</field>
+        <field name="preview_top">0</field>
+        <field name="preview_width">100</field>
+        <field name="preview_height">100</field>
+    </record>
+    <record id="format_f_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_f"/>
+        <field name="min_issues">1</field>
+        <field name="price">1300</field>
+    </record>
+    <record id="format_f_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_f"/>
+        <field name="min_issues">3</field>
+        <field name="price">1240</field>
+    </record>
+    <record id="format_f_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_f"/>
+        <field name="min_issues">6</field>
+        <field name="price">1170</field>
+    </record>
+    <record id="format_f_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_f"/>
+        <field name="min_issues">11</field>
+        <field name="price">1080</field>
+    </record>
+    <record id="format_g" model="tw.ad.format">
+        <field name="code">G</field>
+        <field name="name">1/2 pag</field>
+        <field name="size">190 x 135 mm</field>
+        <field name="sequence">70</field>
+        <field name="preview_left">6</field>
+        <field name="preview_top">50</field>
+        <field name="preview_width">88</field>
+        <field name="preview_height">44</field>
+    </record>
+    <record id="format_g_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_g"/>
+        <field name="min_issues">1</field>
+        <field name="price">750</field>
+    </record>
+    <record id="format_g_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_g"/>
+        <field name="min_issues">3</field>
+        <field name="price">700</field>
+    </record>
+    <record id="format_g_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_g"/>
+        <field name="min_issues">6</field>
+        <field name="price">620</field>
+    </record>
+    <record id="format_g_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_g"/>
+        <field name="min_issues">11</field>
+        <field name="price">590</field>
+    </record>
+    <record id="format_h" model="tw.ad.format">
+        <field name="code">H</field>
+        <field name="name">1/2 pag</field>
+        <field name="size">92,5 x 277 mm</field>
+        <field name="sequence">80</field>
+        <field name="preview_left">6</field>
+        <field name="preview_top">4</field>
+        <field name="preview_width">44</field>
+        <field name="preview_height">92</field>
+    </record>
+    <record id="format_h_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_h"/>
+        <field name="min_issues">1</field>
+        <field name="price">750</field>
+    </record>
+    <record id="format_h_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_h"/>
+        <field name="min_issues">3</field>
+        <field name="price">700</field>
+    </record>
+    <record id="format_h_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_h"/>
+        <field name="min_issues">6</field>
+        <field name="price">620</field>
+    </record>
+    <record id="format_h_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_h"/>
+        <field name="min_issues">11</field>
+        <field name="price">590</field>
+    </record>
+    <record id="format_i" model="tw.ad.format">
+        <field name="code">I</field>
+        <field name="name">1/4 pag</field>
+        <field name="size">190 x 65 mm</field>
+        <field name="sequence">90</field>
+        <field name="preview_left">6</field>
+        <field name="preview_top">72</field>
+        <field name="preview_width">88</field>
+        <field name="preview_height">22</field>
+    </record>
+    <record id="format_i_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_i"/>
+        <field name="min_issues">1</field>
+        <field name="price">480</field>
+    </record>
+    <record id="format_i_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_i"/>
+        <field name="min_issues">3</field>
+        <field name="price">430</field>
+    </record>
+    <record id="format_i_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_i"/>
+        <field name="min_issues">6</field>
+        <field name="price">360</field>
+    </record>
+    <record id="format_i_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_i"/>
+        <field name="min_issues">11</field>
+        <field name="price">340</field>
+    </record>
+    <record id="format_l" model="tw.ad.format">
+        <field name="code">L</field>
+        <field name="name">1/4 pag</field>
+        <field name="size">92,5 x 135 mm</field>
+        <field name="sequence">100</field>
+        <field name="preview_left">6</field>
+        <field name="preview_top">50</field>
+        <field name="preview_width">44</field>
+        <field name="preview_height">44</field>
+    </record>
+    <record id="format_l_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_l"/>
+        <field name="min_issues">1</field>
+        <field name="price">480</field>
+    </record>
+    <record id="format_l_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_l"/>
+        <field name="min_issues">3</field>
+        <field name="price">430</field>
+    </record>
+    <record id="format_l_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_l"/>
+        <field name="min_issues">6</field>
+        <field name="price">360</field>
+    </record>
+    <record id="format_l_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_l"/>
+        <field name="min_issues">11</field>
+        <field name="price">340</field>
+    </record>
+    <record id="format_m" model="tw.ad.format">
+        <field name="code">M</field>
+        <field name="name">1/8 pag</field>
+        <field name="size">92,5 x 65 mm</field>
+        <field name="sequence">110</field>
+        <field name="preview_left">6</field>
+        <field name="preview_top">72</field>
+        <field name="preview_width">44</field>
+        <field name="preview_height">22</field>
+    </record>
+    <record id="format_m_price_1" model="tw.ad.format.price">
+        <field name="format_id" ref="format_m"/>
+        <field name="min_issues">1</field>
+        <field name="price">320</field>
+    </record>
+    <record id="format_m_price_3" model="tw.ad.format.price">
+        <field name="format_id" ref="format_m"/>
+        <field name="min_issues">3</field>
+        <field name="price">260</field>
+    </record>
+    <record id="format_m_price_6" model="tw.ad.format.price">
+        <field name="format_id" ref="format_m"/>
+        <field name="min_issues">6</field>
+        <field name="price">240</field>
+    </record>
+    <record id="format_m_price_11" model="tw.ad.format.price">
+        <field name="format_id" ref="format_m"/>
+        <field name="min_issues">11</field>
+        <field name="price">220</field>
+    </record>
+</odoo>

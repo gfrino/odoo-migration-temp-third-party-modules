@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Riviste e uscite -->
+    <record id="view_ad_magazine_list" model="ir.ui.view">
+        <field name="name">tw.ad.magazine.list</field>
+        <field name="model">tw.ad.magazine</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="periodicity"/>
+                <field name="product_id"/>
+                <field name="color" widget="color"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ad_magazine_form" model="ir.ui.view">
+        <field name="name">tw.ad.magazine.form</field>
+        <field name="model">tw.ad.magazine</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archiviata" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="es. La Rivista"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="periodicity"/>
+                            <field name="color" widget="color"/>
+                        </group>
+                        <group>
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <separator string="Uscite (nell'ordine del modulo)"/>
+                    <field name="issue_ids" context="{'active_test': False}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="long_name"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ad_magazine" model="ir.actions.act_window">
+        <field name="name">Riviste e uscite</field>
+        <field name="res_model">tw.ad.magazine</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Formati e listino -->
+    <record id="view_ad_format_list" model="ir.ui.view">
+        <field name="name">tw.ad.format.list</field>
+        <field name="model">tw.ad.format</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="size"/>
+                <field name="price_ids" widget="many2many_tags" string="Fasce"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ad_format_form" model="ir.ui.view">
+        <field name="name">tw.ad.format.form</field>
+        <field name="model">tw.ad.format</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archiviato" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1 class="d-flex gap-2">
+                            <field name="code" placeholder="M" class="o_tw_ad_code"/>
+                            <field name="name" placeholder="es. 1/8 pag"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="size" placeholder="es. 92,5 x 65 mm"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Anteprima (parte colorata della pagina, in %)">
+                            <field name="preview_left"/>
+                            <field name="preview_top"/>
+                            <field name="preview_width"/>
+                            <field name="preview_height"/>
+                        </group>
+                    </group>
+                    <separator string="Prezzo per uscita secondo il numero di uscite nella stessa rivista"/>
+                    <field name="price_ids">
+                        <list editable="bottom">
+                            <field name="min_issues"/>
+                            <field name="price"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ad_format" model="ir.actions.act_window">
+        <field name="name">Formati e listino</field>
+        <field name="res_model">tw.ad.format</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

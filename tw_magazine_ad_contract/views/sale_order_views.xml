@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_ad_contract" model="ir.ui.view">
+        <field name="name">sale.order.form.tw.ad.contract</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_ad_contract" type="object" class="oe_stat_button" icon="newspaper"
+                        invisible="not tw_ad_contract_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Contratto</span>
+                        <field name="tw_ad_contract_id" readonly="1" class="o_stat_value"/>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
