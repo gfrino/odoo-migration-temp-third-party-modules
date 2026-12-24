@@ -1,6 +1,6 @@
 {
     "name": "Bar Sport Biasca - Cassa",
-    "version": "19.0.2.5.0",
+    "version": "19.0.2.8.0",
     "category": "Sales/Point of Sale",
     "summary": "Cassa di L'Aperitivo Biasca in stile Vectron: tasti colorati per categoria, Bevande/Cucina, Contanti/Carta, Sconto 10%",
     "description": """
@@ -22,6 +22,8 @@ Personalizzazione della cassa per L'Aperitivo Biasca (ex Bar Sport Biasca).
 - Invio automatico in cucina: quando si lascia il tavolo (pianta Tavoli, altro
   tavolo, altro ordine, lista Ordini) le righe non ancora inviate partono da sole
   verso le stampanti, come con il tasto «Ordine».
+- Piatti uguali su righe separate: ogni pizza resta con le proprie variazioni;
+  bevande e caffè continuano a sommarsi.
 
 Nessun cambio a modelli o contabilità.
 """,
@@ -34,6 +36,7 @@ Nessun cambio a modelli o contabilità.
             "tw_pos_barsport_biasca/static/src/scss/vectron.scss",
             "tw_pos_barsport_biasca/static/src/js/vectron.js",
             "tw_pos_barsport_biasca/static/src/js/auto_send_kitchen.js",
+            "tw_pos_barsport_biasca/static/src/js/separate_dishes.js",
             "tw_pos_barsport_biasca/static/src/xml/vectron.xml",
         ],
     },

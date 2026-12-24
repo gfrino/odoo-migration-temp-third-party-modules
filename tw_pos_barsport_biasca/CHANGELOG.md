@@ -1,5 +1,12 @@
 # Changelog — tw_pos_barsport_biasca
 
+## 19.0.2.8.0 (2026-12-24)
+- Piatti uguali su righe separate: la seconda «Pizza giorno» non diventa più «2 x Pizza giorno»,
+  così ogni pizza tiene sotto le proprie variazioni sulla cassa e sulla comanda. Vale per i
+  prodotti che vanno a una stampante di preparazione; anche unendo due tavoli.
+- Una variazione si somma solo alla stessa variazione dello stesso piatto.
+- Bevande e caffè si sommano come prima. La quantità dal tastierino resta possibile.
+
 ## 19.0.2.5.0 (2026-12-21)
 - Invio automatico in cucina: quando il cameriere lascia il tavolo (torna alla pianta Tavoli,
   anche dopo i 3 minuti di inattività, apre la lista Ordini, passa a un altro tavolo o ordine)
