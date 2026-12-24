@@ -22,6 +22,11 @@ Personalizzazione della cassa per L'Aperitivo Biasca (ex Bar Sport Biasca).
 - Invio automatico in cucina: quando si lascia il tavolo (pianta Tavoli, altro
   tavolo, altro ordine, lista Ordini) le righe non ancora inviate partono da sole
   verso le stampanti, come con il tasto «Ordine».
+- Asporto senza tavolo: tasto con il nome del preset Asporto (es. «ASPORTO -2.- CHF») nella barra in alto. Apre un ordine
+  con il preset Asporto (sconto del suo listino, -10%) e il nome «Asporto N»,
+  così il tasto «Ordine» c'è anche senza tavolo. Un ordine senza tavolo manda
+  in cucina le righe non ancora inviate prima del pagamento (Pagamento,
+  Contanti, Carta).
 - Piatti uguali su righe separate: ogni pizza resta con le proprie variazioni;
   bevande e caffè continuano a sommarsi.
 
@@ -36,6 +41,7 @@ Nessun cambio a modelli o contabilità.
             "tw_pos_barsport_biasca/static/src/scss/vectron.scss",
             "tw_pos_barsport_biasca/static/src/js/vectron.js",
             "tw_pos_barsport_biasca/static/src/js/auto_send_kitchen.js",
+            "tw_pos_barsport_biasca/static/src/js/takeaway.js",
             "tw_pos_barsport_biasca/static/src/js/separate_dishes.js",
             "tw_pos_barsport_biasca/static/src/xml/vectron.xml",
         ],
