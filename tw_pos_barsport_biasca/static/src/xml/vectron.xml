@@ -95,4 +95,15 @@
         </xpath>
     </t>
 
+    <!-- Top bar: big «ASPORTO» key, takeaway order without a table -->
+    <t t-name="tw_pos_barsport_biasca.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('preset-time-btn')]" position="after">
+            <button t-if="twShowTakeaway" class="btn btn-lg ms-2 tw-takeaway"
+                t-att-class="{'tw-takeaway-on': pos.twIsTakeaway()}"
+                t-on-click="() => this.pos.twStartTakeaway()">
+                <i class="fa fa-shopping-bag me-2" aria-hidden="true"/><t t-esc="twTakeawayLabel"/>
+            </button>
+        </xpath>
+    </t>
+
 </templates>

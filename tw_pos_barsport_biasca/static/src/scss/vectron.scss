@@ -404,3 +404,22 @@ $tw-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helveti
         opacity: .45;
     }
 }
+
+// Top bar «ASPORTO» key: orange, always readable; filled when the order is a takeaway
+.pos .pos-topheader .tw-takeaway {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #c2410c;
+    background: #fff7ed;
+    border: 2px solid #f97316;
+    border-radius: 0;
+    padding-inline: .8rem;
+    &:hover { background: #ffedd5; }
+    &.tw-takeaway-on, &.tw-takeaway-on:hover {
+        color: #fff;
+        background: #f97316;
+        border-color: #ea580c;
+    }
+}
